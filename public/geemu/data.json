@@ -1,6 +1,13 @@
 {
     "playing": [
         {
+            "cover": "https://gamefaqs.gamespot.com/a/box/2/3/6/919236_front.jpg",
+            "title": "世界樹の迷宮2 HD REMASTER",
+            "platform": "STEAM",
+            "date": "--/--/--",
+            "comment": "---"
+        },
+        {
             "cover": "https://gamefaqs.gamespot.com/a/box/0/1/6/52016_front.jpg",
             "title": "ドラゴンスレイヤー英雄伝説",
             "platform": "PC-88",
@@ -41,16 +48,23 @@
             "platform": "WIN",
             "date": "--/--/--",
             "comment": "---"
+        }
+    ],
+    "played": [
+        {
+            "cover": "https://gamefaqs.gamespot.com/a/box/2/3/6/919236_front.jpg",
+            "title": "世界樹の迷宮 HD REMASTER",
+            "platform": "STEAM",
+            "date": "2026/07/06",
+            "comment": "すごく楽しい、マップを描いてるのはすごくいい、それで戦闘はすごく面白い。"
         },
         {
             "cover": "https://gamefaqs.gamespot.com/a/box/6/5/0/868650_front.jpg",
             "title": "地球防衛軍6",
             "platform": "STEAM",
-            "date": "--/--/--",
-            "comment": "---"
-        }
-    ],
-    "played": [
+            "date": "2026/03/15",
+            "comment": "地球防衛軍５より悪い、ミッションは多くなかった。"
+        },
         {
             "cover": "https://img.dlsite.jp/modpub/images2/work/doujin/RJ186000/RJ185696_img_main.webp",
             "title": "紅ずきんの森",
