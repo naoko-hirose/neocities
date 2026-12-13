@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Game Programmer Portfolio — Unity, C#, Legacy Engine Migration, and Networking." />
+  <title>ナオコ (Naoko) | ゲームプログラマー ポートフォリオ</title>
+  <link rel="stylesheet" href="css/style.css?v=5" />
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-name" data-i18n="brand.name">ナオコ</span>
+        <span class="brand-sub" data-i18n="brand.sub">Naoko</span>
+        <span class="brand-role mono" data-i18n="brand.role">ゲームプログラマー</span>
+      </a>
+
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary">
+          <a href="#experience" data-i18n="nav.experience">実務経験</a>
+          <a href="#works" data-i18n="nav.works">個人制作</a>
+          <a href="#lab-skills" data-i18n="nav.lab">技術デモ</a>
+          <a href="#lab-skills" data-i18n="nav.skills">スキル</a>
+          <a href="#profile" data-i18n="nav.profile">プロフィール</a>
+        </nav>
+
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn is-active" data-lang-btn="ja" aria-pressed="true">日本語</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <!-- Vertical Japanese Marginalia Rail -->
+        <aside class="vertical-rail" aria-hidden="true">
+          <span class="vertical-text" data-i18n="hero.rail">ポートフォリオ</span>
+          <span class="rail-year">2026</span>
+        </aside>
+
+        <!-- Hero Copy -->
+        <div class="hero-copy">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-accent" data-i18n="hero.eyebrow">UNITY · C# · SWITCH / VR · NETWORKING</span>
+              <span class="eyebrow-sep">/</span>
+              <span class="eyebrow-status" data-i18n="hero.status">Unity / C# / Nintendo Switch / VR · 日本での就職希望</span>
+            </div>
+
+            <h1 class="hero-title" data-i18n="hero.title">
+              複雑な技術課題に真正面から向き合う、ゲームプログラミング。
+            </h1>
+
+            <p class="hero-lead" data-i18n="hero.lead">
+              仕様書もサーバー開示もないレガシー移行案件をゼロから解析・完遂した実務経験をもとに、堅牢な設計と粘り強い問題解決力でゲーム開発に貢献します。
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#experience">
+              <span data-i18n="hero.ctaPrimary">商業作品・実務経験を見る</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a class="btn btn-secondary" href="#profile" data-i18n="hero.ctaSecondary">
+              連絡先・GitHub
+            </a>
+          </div>
+        </div>
+
+        <!-- Washi Editorial Digital Meishi / Engineer Spec Card -->
+        <aside class="meishi-card" aria-label="Engineer At-a-Glance Summary">
+          <div class="meishi-bar">
+            <span data-i18n="meishi.barLeft">ENGINEER SPEC · デジタル名刺</span>
+            <span class="meishi-status">
+              <span class="meishi-dot" aria-hidden="true"></span>
+              <span data-i18n="meishi.barRight">日本勤務希望</span>
+            </span>
+          </div>
+          <div class="meishi-rows">
+            <div class="meishi-row">
+              <span class="meishi-key" data-i18n="meishi.expK">実務経験</span>
+              <span class="meishi-val" data-i18n="meishi.expV">2023 – 2026（商業案件 5件）</span>
+            </div>
+            <div class="meishi-row">
+              <span class="meishi-key" data-i18n="meishi.stackK">主要技術</span>
+              <span class="meishi-val mono" data-i18n="meishi.stackV">Unity (C#), C++, Lua, JS, Git</span>
+            </div>
+            <div class="meishi-row">
+              <span class="meishi-key" data-i18n="meishi.platK">対応環境</span>
+              <span class="meishi-val" data-i18n="meishi.platV">Nintendo Switch, Meta Quest VR, PC, Android, WebGL</span>
+            </div>
+            <div class="meishi-row">
+              <span class="meishi-key" data-i18n="meishi.eduK">学歴</span>
+              <span class="meishi-val" data-i18n="meishi.eduV">ファセンス大学 デジタルゲーム学科卒（2026）</span>
+            </div>
+            <div class="meishi-row">
+              <span class="meishi-key" data-i18n="meishi.langK">言語</span>
+              <span class="meishi-val" data-i18n="meishi.langV">PT母語 · ENビジネス · JP N5（N3結果待ち）</span>
+            </div>
+          </div>
+          <div class="meishi-footer">
+            <span style="color: var(--muted);" data-i18n="meishi.footerLeft">エンリケ・カルヴァーリョ（ナオコ）</span>
+            <div style="display:flex; gap:0.85rem;">
+              <a class="text-link" href="https://github.com/naoko-hirose" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a class="text-link" href="mailto:naoko.replicant@gmail.com">Email ↗</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= COMMERCIAL EXPERIENCE (FLAGSHIP) ================= -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 class="section-title" data-i18n="exp.heading">実務経験・商業作品</h2>
+            <span class="section-sub" data-i18n="exp.sub">COMMERCIAL EXPERIENCE</span>
+          </div>
+          <span class="section-index">01 — 05 / COMMERCIAL</span>
+        </div>
+
+        <div class="commercial-stack">
+        <!-- COMMERCIAL PROJECT 01: O BOM DE TRÂNSITO (FULL 3D REMAKE, SOLE PROGRAMMER) -->
+        <article class="flagship-card">
+          <div class="flagship-top">
+            <div class="flagship-summary">
+              <div>
+                <div class="nda-row">
+                  <span class="badge badge-ink" data-i18n="bdt.badgeNum">01 · 商業リメイク（未公開・リリース前）</span>
+                  <span class="badge badge-accent" data-i18n="bdt.badgeType">2026年3月 – 9月（7ヶ月）</span>
+                </div>
+                <h3 class="flagship-title" data-i18n="bdt.title">
+                  O Bom de Trânsito — 3D交通シミュレーション＆運転ゲーム（全面リメイク）
+                </h3>
+                <p class="flagship-subtitle" data-i18n="bdt.subtitle">
+                  社内で凍結されていた旧作を新規クライアント要件に合わせて一から全面リメイク。単独プログラマーとして一人称3D運転モードからアイソメトリック交通標識管理・AI交通システムまで全工程を1人で実装。
+                </p>
+              </div>
+
+              <div class="tags-row">
+                <span class="badge badge-subtle">Unity</span>
+                <span class="badge badge-subtle">C#</span>
+                <span class="badge badge-subtle">Sole Programmer</span>
+                <span class="badge badge-subtle">Full 3D Remake</span>
+                <span class="badge badge-subtle">3D Driving</span>
+                <span class="badge badge-subtle">Isometric Strategy</span>
+              </div>
+            </div>
+
+            <!-- Interactive Animated WebP + 5 HD Trailer Stills Gallery -->
+            <div class="gallery-wrap" data-gallery="bdt">
+              <div class="gallery-stage">
+                <img data-gallery-stage src="assets/bom-de-transito/bdt-preview.webp" alt="O Bom de Trânsito — Live Gameplay Preview Loop (Driving & Signage)" />
+              </div>
+              <div class="gallery-thumbs gallery-thumbs--6" role="group" aria-label="O Bom de Trânsito trailer previews">
+                <button type="button" class="gallery-thumb is-active" data-src="assets/bom-de-transito/bdt-preview.webp" data-alt="O Bom de Trânsito — Live Gameplay Preview Loop" title="Live Gameplay Loop (WebP)">
+                  <img src="assets/bom-de-transito/bdt-driving.jpg" alt="" />
+                </button>
+                <button type="button" class="gallery-thumb" data-src="assets/bom-de-transito/bdt-title.jpg" data-alt="O Bom de Trânsito — Key Art & Title">
+                  <img src="assets/bom-de-transito/bdt-title.jpg" alt="" />
+                </button>
+                <button type="button" class="gallery-thumb" data-src="assets/bom-de-transito/bdt-driving.jpg" data-alt="O Bom de Trânsito — First-Person 3D Driving Mode">
+                  <img src="assets/bom-de-transito/bdt-driving.jpg" alt="" />
+                </button>
+                <button type="button" class="gallery-thumb" data-src="assets/bom-de-transito/bdt-signage.jpg" data-alt="O Bom de Trânsito — Isometric Traffic Sign Placement">
+                  <img src="assets/bom-de-transito/bdt-signage.jpg" alt="" />
+                </button>
+                <button type="button" class="gallery-thumb" data-src="assets/bom-de-transito/bdt-city.jpg" data-alt="O Bom de Trânsito — Isometric 3D City Traffic Overview">
+                  <img src="assets/bom-de-transito/bdt-city.jpg" alt="" />
+                </button>
+                <button type="button" class="gallery-thumb" data-src="assets/bom-de-transito/bdt-crosswalk.jpg" data-alt="O Bom de Trânsito — Pedestrian Crosswalk Driving">
+                  <img src="assets/bom-de-transito/bdt-crosswalk.jpg" alt="" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Japanese Editorial Spec Sheet -->
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <div class="spec-key" data-i18n="bdt.specPeriodK">担当期間</div>
+              <div class="spec-val" data-i18n="bdt.specPeriodV">2026年3月 – 2026年9月（7ヶ月）</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-key" data-i18n="bdt.specRoleK">担当範囲</div>
+              <div class="spec-val" data-i18n="bdt.specRoleV">単独プログラマー（Unity / C# · 全システム実装）</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-key" data-i18n="bdt.specScopeK">開発内容</div>
+              <div class="spec-val" data-i18n="bdt.specScopeV">旧作の全面作り直し・新クライアント向け仕様刷新</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-key" data-i18n="bdt.specStatusK">公開状況</div>
+              <div class="spec-val" data-i18n="bdt.specStatusV">リリース前（トレイラー映像あり）</div>
+            </div>
+          </div>
+
+          <div class="highlights-grid">
+            <div class="highlight-item">
+              <div class="highlight-num">01 / FULL REBUILD &amp; CLIENT PIVOT</div>
+              <h4 class="highlight-head" data-i18n="bdt.h1Title">旧作の全面再構築とクライアント要件への柔軟な仕様転換</h4>
+              <p class="highlight-body" data-i18n="bdt.h1Body">
+                長期間凍結されていた旧プロジェクトの老朽化を受け、単なる改修ではなくクライアントの要望に合わせて構造・ゲームループから全面リメイク。単独プログラマーとして企画変更にも迅速に対応。
+              </p>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-num">02 / DUAL-MODE 3D SYSTEMS</div>
+              <h4 class="highlight-head" data-i18n="bdt.h2Title">2つのゲームモード（一人称3D運転＋都市交通管理）を1人で完遂</h4>
+              <p class="highlight-body" data-i18n="bdt.h2Body">
+                コックピット視点での3D運転・法規判定・UIと、街全体を見渡すアイソメトリック視点での標識配置・カメラ操作・AI車両/歩行者シミュレーションという異なる2モードを一貫して実装。
+              </p>
+            </div>
+          </div>
+
+          <div class="flagship-footer">
+            <p class="nda-note" data-i18n="bdt.galleryNote">
+              プレビュー（クリックで切替）：ゲームプレイ動画ループ（WebP）＋実機スクリーンショット5枚
+            </p>
+            <span class="mono" style="color: var(--muted);" data-i18n="bdt.statusLabel">SOLE PROGRAMMER · FULL 3D REMAKE</span>
+          </div>
+        </article>
+
+        <!-- COMMERCIAL PROJECT 02: MEGA BUTTON SOCCER (NINTENDO SWITCH PORT RECOVERY) -->
+        <article class="flagship-card">
+          <div class="flagship-top">
+            <div class="flagship-summary">
+              <div>
+                <div class="nda-row">
+                  <span class="badge badge-ink" data-i18n="mbs.badgeNum">02 · コンソール移植復旧・PoC</span>
+                  <span class="badge badge-accent" data-i18n="mbs.badgeType">2026年2月 · LIGA Facens</span>
+                </div>
+                <h3 class="flagship-title" data-i18n="mbs.title">
+                  Mega Button Soccer — Nintendo Switch 移植復旧・Git整理・マルチプレイPoC
+                </h3>
+                <p class="flagship-subtitle" data-i18n="mbs.subtitle">
+                  PC / Nintendo Switch 向けタイトル（Unity / C#）において、長期間放置されビルド不能になっていた Switch 向けブランチの SDK 再導入・動作復旧、煩雑化した Git ブランチ整理、およびオンライン対戦 PoC 検証を担当。
+                </p>
+              </div>
+
+              <div class="tags-row">
+                <span class="badge badge-subtle">Unity</span>
+                <span class="badge badge-subtle">C#</span>
+                <span class="badge badge-subtle">Nintendo Switch SDK</span>
+                <span class="badge badge-subtle">Git Branch Audit</span>
+                <span class="badge badge-subtle">Multiplayer PoC</span>
+              </div>
+            </div>
+
+            <!-- Interactive Animated WebP Trailer Loop + 5 Official LIGA Facens Stills -->
+            <div class="gallery-wrap" data-gallery="mbs">
+              <div class="gallery-stage">
+                <img data-gallery-stage src="assets/mega-button-soccer/mbs-preview.webp" alt="Mega Button Soccer — Live Trailer Preview Loop" />
+              </div>
+              <div class="gallery-thumbs gallery-thumbs--6" role="group" aria-label="Mega Button Soccer trailer and screenshots">
+                <button type="button" class="gallery-thumb is-active" data-src="assets/mega-button-soccer/mbs-preview.webp" data-alt="Mega Button Soccer — Live Trailer Preview Loop" title="Trailer Gameplay Loop (WebP)">
+                  <img src="assets/mega-button-soccer/mbs-title.jpg" alt="" />
+                </button>
+                <button type="button" class="gallery-thumb" data-src="assets/mega-button-soccer/mbs-06.jpg" data-alt="Mega Button Soccer — Goal Cut-in Gameplay">
+                  <img src="assets/mega-button-soccer/mbs-06.jpg" alt="" />
+                </button>
+                <button type="button" class="gallery-thumb" data-src="assets/mega-button-soccer/mbs-05.jpg" data-alt="Mega Button Soccer — Royal Arena Match">
+                  <img src="assets/mega-button-soccer/mbs-05.jpg" alt="" />
+                </button>
+                <button type="button" class="gallery-thumb" data-src="assets/mega-button-soccer/mbs-02.jpg" data-alt="Mega Button Soccer — Cyber Arena Match">
+                  <img src="assets/mega-button-soccer/mbs-02.jpg" alt="" />
+                </button>
+                <button type="button" class="gallery-thumb" data-src="assets/mega-button-soccer/mbs-04.jpg" data-alt="Mega Button Soccer — Cauã vs Akihito Formation Select">
+                  <img src="assets/mega-button-soccer/mbs-04.jpg" alt="" />
+                </button>
+                <button type="button" class="gallery-thumb" data-src="assets/mega-button-soccer/mbs-03.jpg" data-alt="Mega Button Soccer — Arena Select (Ilha Caramelo)">
+                  <img src="assets/mega-button-soccer/mbs-03.jpg" alt="" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <div class="spec-key" data-i18n="mbs.specPeriodK">担当期間</div>
+              <div class="spec-val" data-i18n="mbs.specPeriodV">2026年2月中心（年初）</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-key" data-i18n="mbs.specRoleK">担当範囲</div>
+              <div class="spec-val" data-i18n="mbs.specRoleV">Switch 移植復旧・Git運用整理・通信 PoC（※本編メカニクス実装外）</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-key" data-i18n="mbs.specPlatK">対象プラットフォーム</div>
+              <div class="spec-val mono" data-i18n="mbs.specPlatV">Nintendo Switch / PC (Steam)</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-key" data-i18n="mbs.specStackK">使用技術</div>
+              <div class="spec-val mono" data-i18n="mbs.specStackV">Unity, C#, Nintendo Switch SDK, Git</div>
+            </div>
+          </div>
+
+          <div class="highlights-grid">
+            <div class="highlight-item">
+              <div class="highlight-num">01 / NINTENDO SWITCH PORTING</div>
+              <h4 class="highlight-head" data-i18n="mbs.h1Title">旧 Nintendo Switch ブランチへの SDK 再導入と動作復旧</h4>
+              <p class="highlight-body" data-i18n="mbs.h1Body">
+                長期間更新が止まりビルド・起動できなくなっていた Switch 移植ブランチに対し、Nintendo Switch SDK を再導入して互換性エラーや不整合を一つずつ修正し、実機／ビルド環境で動作する状態まで復旧。
+              </p>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-num">02 / GIT OPS &amp; MULTIPLAYER PoC</div>
+              <h4 class="highlight-head" data-i18n="mbs.h2Title">重複ブランチ（Git）の棚卸し整理とオンラインマルチ PoC 検証</h4>
+              <p class="highlight-body" data-i18n="mbs.h2Body">
+                用途不明なブランチや重複した develop 系ブランチが混在していたリポジトリを調査・整理して開発基盤を健全化。その後、オンラインマルチプレイ化の技術的実現性を評価する小規模 PoC を実装。
+              </p>
+            </div>
+          </div>
+
+          <div class="flagship-footer">
+            <p class="nda-note" data-i18n="mbs.footerNote">
+              ※ ゲーム本編のメカニクス開発ではなく、コンソール移植復旧・リポジトリ整備・通信技術検証に特化して参画。
+            </p>
+            <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+              <a class="text-link" href="https://liga.facens.br/solucoes/projetos-de-entretenimento/" target="_blank" rel="noopener noreferrer" data-i18n="mbs.ligaLabel">
+                公式トレイラー（LIGA Facens） ↗
+              </a>
+              <a class="text-link" href="https://store.steampowered.com/app/2290440/Mega_Button_Soccer/" target="_blank" rel="noopener noreferrer" data-i18n="mbs.linkLabel">
+                Steam ストアページ ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- COMMERCIAL PROJECT 03: COCOS -> UNITY MIGRATION -->
+        <article class="flagship-card">
+          <!-- Top Split: Summary + Custom SVG Architecture Diagram -->
+          <div class="flagship-top">
+            <div class="flagship-summary">
+              <div>
+                <div class="nda-row">
+                  <span class="badge badge-ink" data-i18n="exp.badgeNda">03 · NDA / 未公開タイトル</span>
+                  <span class="badge badge-accent" data-i18n="exp.badgeType">2023年秋 – 2025年秋（約2年間）</span>
+                </div>
+                <h3 class="flagship-title" data-i18n="exp.title">
+                  オンラインゲームプラットフォーム 全面移行開発（Cocos → Unity）
+                </h3>
+                <p class="flagship-subtitle" data-i18n="exp.subtitle">
+                  仕様書なし・サーバー非公開のブラックボックス環境における通信プロトコル解析、レガシー通信層の C# 移植、および2年間の移行推進
+                </p>
+              </div>
+
+              <div class="tags-row">
+                <span class="badge badge-subtle">Unity</span>
+                <span class="badge badge-subtle">C#</span>
+                <span class="badge badge-subtle">Cocos / JS</span>
+                <span class="badge badge-subtle">Pomelo C# Fork</span>
+                <span class="badge badge-subtle">Protocol Reversing</span>
+              </div>
+            </div>
+
+            <!-- NDA-Safe Editorial Migration Architecture SVG -->
+            <div class="flagship-diagram-wrap">
+              <div class="diagram-label">
+                <span data-i18n="exp.diagramTitle">MIGRATION ARCHITECTURE (ABSTRACTION)</span>
+                <span data-i18n="exp.diagramNda">NO CLIENT IP SHOWN</span>
+              </div>
+              <svg viewBox="0 0 420 205" role="img" aria-label="Cocos JS to Unity C# Black-Box Migration Architecture">
+                <!-- Background grid -->
+                <g stroke="rgba(239,236,227,0.08)" stroke-width="1">
+                  <line x1="0" y1="52" x2="420" y2="52" />
+                  <line x1="0" y1="104" x2="420" y2="104" />
+                  <line x1="0" y1="156" x2="420" y2="156" />
+                </g>
+
+                <!-- Node 1: Legacy Cocos Client -->
+                <rect x="14" y="18" width="166" height="54" rx="2" fill="rgba(239,236,227,0.06)" stroke="rgba(239,236,227,0.45)" stroke-width="1.2" />
+                <text x="26" y="40" fill="#EFECE3" font-size="12" font-family="monospace" font-weight="700">LEGACY CLIENT</text>
+                <text x="26" y="58" fill="rgba(239,236,227,0.68)" font-size="11" font-family="monospace">Cocos / JavaScript</text>
+
+                <!-- Arrow 1 -> 2 (Reverse Engineering) -->
+                <line x1="180" y1="45" x2="232" y2="45" stroke="#D9381E" stroke-width="1.6" stroke-dasharray="4 3" />
+                <polygon points="236,45 228,40 228,50" fill="#D9381E" />
+
+                <!-- Node 2: Reconstructed Protocol Spec -->
+                <rect x="238" y="18" width="168" height="54" rx="2" fill="rgba(217,56,30,0.14)" stroke="#D9381E" stroke-width="1.4" />
+                <text x="250" y="40" fill="#EFECE3" font-size="12" font-family="monospace" font-weight="700">PROTOCOL SPEC</text>
+                <text x="250" y="58" fill="#F4A89B" font-size="11" font-family="monospace">Auth · Keys · Payloads</text>
+
+                <!-- Node 3: Live Server (Black Box) -->
+                <rect x="14" y="126" width="166" height="58" rx="2" fill="rgba(239,236,227,0.04)" stroke="rgba(239,236,227,0.35)" stroke-width="1.2" stroke-dasharray="4 3" />
+                <text x="26" y="149" fill="#EFECE3" font-size="12" font-family="monospace" font-weight="700">LIVE SERVER</text>
+                <text x="26" y="168" fill="rgba(239,236,227,0.62)" font-size="11" font-family="monospace">Pomelo (Black-Box)</text>
+
+                <!-- Vertical Arrow Spec -> Unity -->
+                <line x1="322" y1="72" x2="322" y2="118" stroke="rgba(239,236,227,0.55)" stroke-width="1.3" />
+                <polygon points="322,124 317,116 327,116" fill="rgba(239,236,227,0.55)" />
+
+                <!-- Node 4: New Unity C# Client -->
+                <rect x="238" y="126" width="168" height="58" rx="2" fill="rgba(239,236,227,0.1)" stroke="#EFECE3" stroke-width="1.4" />
+                <text x="250" y="149" fill="#EFECE3" font-size="12" font-family="monospace" font-weight="700">NEW UNITY CLIENT</text>
+                <text x="250" y="168" fill="#F4A89B" font-size="11" font-family="monospace">C# · Forked Pomelo</text>
+
+                <!-- Bidirectional Arrow Server <-> Unity -->
+                <line x1="186" y1="155" x2="232" y2="155" stroke="#D9381E" stroke-width="1.8" />
+                <polygon points="181,155 189,150 189,160" fill="#D9381E" />
+                <polygon points="237,155 229,150 229,160" fill="#D9381E" />
+
+                <!-- Micro caption -->
+                <text x="14" y="102" fill="rgba(239,236,227,0.5)" font-size="10.5" font-family="monospace">ZERO DOCS · NO SERVER ACCESS · 2-YEAR HANDOVER</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Japanese Editorial Spec Sheet -->
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <div class="spec-key" data-i18n="exp.specPeriodK">担当期間</div>
+              <div class="spec-val" data-i18n="exp.specPeriodV">2023年10月頃 – 2025年秋（12月正式採用）</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-key" data-i18n="exp.specMigK">移行構成</div>
+              <div class="spec-val mono" data-i18n="exp.specMigV">Cocos (JS) → Unity (C#)</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-key" data-i18n="exp.specRoleK">役割・立ち位置</div>
+              <div class="spec-val" data-i18n="exp.specRoleV">ジュニアプログラマー（開発8〜12名・コア移植/通信担当）</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-key" data-i18n="exp.specStackK">主な技術</div>
+              <div class="spec-val mono" data-i18n="exp.specStackV">Unity, C#, JS, Pomelo (Fork), 通信解析</div>
+            </div>
+          </div>
+
+          <!-- 4 Core Engineering & Ownership Highlights -->
+          <div class="highlights-grid">
+            <div class="highlight-item">
+              <div class="highlight-num">01 / INITIATIVE</div>
+              <h4 class="highlight-head" data-i18n="exp.h1Title">自ら志願した技術検証から契約獲得・正式採用へ</h4>
+              <p class="highlight-body" data-i18n="exp.h1Body">
+                2023年秋、社内で長年行き詰まっていた Cocos 案件の解析・動作検証に自ら手を挙げて突破口を開き、初回納品を経てクライアントとの大規模な本契約締結および2023年12月の正式採用につながった。
+              </p>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-num">02 / LOW-LEVEL NETWORKING</div>
+              <h4 class="highlight-head" data-i18n="exp.h2Title">ブラックボックス環境での通信解析と Pomelo C# 改修</h4>
+              <p class="highlight-body" data-i18n="exp.h2Body">
+                仕様書・引継ぎ資料・サーバー側アクセスが一切ない状態でリクエストと各キーの意味を網羅的に解析。数年放置されていた Pomelo C# をフォーク・改修し、現行サーバーと Unity の安定接続を実現。
+              </p>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-num">03 / TEAM TRUST &amp; CLIENT SCOPE</div>
+              <h4 class="highlight-head" data-i18n="exp.h3Title">実務1年未満ながら高い技術的信頼を獲得・顧客会議にも参画</h4>
+              <p class="highlight-body" data-i18n="exp.h3Body">
+                開発8〜12名体制の中で最年少のジュニア開発者（実務1年未満）として参画しつつ、低レイヤー通信や複雑な移植課題でチームメンバーやテックリードから頻繁に意見を求められた。クライアント定例会議にも同席し、納期見積もりや担当分担の検討に技術面から大きく貢献。
+              </p>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-num">04 / DELIVERY &amp; HANDOVER</div>
+              <h4 class="highlight-head" data-i18n="exp.h4Title">2年間の移植完遂とクライアント内製化への引き継ぎ</h4>
+              <p class="highlight-body" data-i18n="exp.h4Body">
+                ゼロからのリバースエンジニアリングと移植を粘り強く推進し、約2年でクライアントが自社開発チームを立ち上げて継続運用できる品質水準まで仕上げた。
+              </p>
+            </div>
+          </div>
+
+          <div class="flagship-footer">
+            <p class="nda-note" data-i18n="exp.ndaNote">
+              ※ 守秘義務によりタイトル・画面は非公開です。守秘義務の範囲内で面接時に詳細な設計・検証プロセスをご説明可能です。
+            </p>
+            <a class="text-link" href="works/cocos-unity-migration.html" data-i18n="exp.readCase">
+              技術ケーススタディの詳細を読む →
+            </a>
+          </div>
+        </article>
+
+        <!-- COMMERCIAL PROJECT 04: 2 DE JULHO VR (STEALTH AI / JIDEUAN STUDIOS) -->
+        <article class="flagship-card">
+          <div class="flagship-top">
+            <div class="flagship-summary">
+              <div>
+                <div class="nda-row">
+                  <span class="badge badge-ink" data-i18n="vr.badgeNum">04 · 商業VRステルス作品</span>
+                  <span class="badge badge-accent" data-i18n="vr.badgeType">2024年11月 – 2025年3月 · Jideuan Studios</span>
+                </div>
+                <h3 class="flagship-title" data-i18n="vr.title">
+                  2 de Julho: A Batalha de Pirajá VR — 歴史ステルスVRゲーム
+                </h3>
+                <p class="flagship-subtitle" data-i18n="vr.subtitle">
+                  Meta Quest 2 / 3 向け一人称歴史ステルスVR作品（Jideuan Studios 参画）。プログラマー2名体制の中で敵AIのプレイヤー検知・警戒ステート遷移を主担当しつつ、幅広いゲームプレイ実装を担当。
+                </p>
+              </div>
+
+              <div class="tags-row">
+                <span class="badge badge-subtle">Unity</span>
+                <span class="badge badge-subtle">C#</span>
+                <span class="badge badge-subtle">Meta Quest VR</span>
+                <span class="badge badge-subtle">Stealth AI</span>
+                <span class="badge badge-subtle">Editor Tools</span>
+              </div>
+            </div>
+
+            <!-- Interactive 6-Screenshot VR & Editor Tool Gallery -->
+            <div class="gallery-wrap" data-gallery="piraja">
+              <div class="gallery-stage">
+                <img data-gallery-stage src="assets/piraja-vr/piraja-editor-tool.jpg" alt="2 de Julho VR — Custom Unity Editor Patrol Route & Sight Range Tool" />
+              </div>
+              <div class="gallery-thumbs gallery-thumbs--6" role="group" aria-label="2 de Julho VR screenshots">
+                <button type="button" class="gallery-thumb is-active" data-src="assets/piraja-vr/piraja-editor-tool.jpg" data-alt="2 de Julho VR — Custom Unity Editor Patrol Route & Sight Range Tool">
+                  <img src="assets/piraja-vr/piraja-editor-tool.jpg" alt="" />
+                </button>
+                <button type="button" class="gallery-thumb" data-src="assets/piraja-vr/piraja-patrol-street.jpg" data-alt="2 de Julho VR — Night Street Guard Patrol">
+                  <img src="assets/piraja-vr/piraja-patrol-street.jpg" alt="" />
+                </button>
+                <button type="button" class="gallery-thumb" data-src="assets/piraja-vr/piraja-guard-search.jpg" data-alt="2 de Julho VR — Guard Alert Search">
+                  <img src="assets/piraja-vr/piraja-guard-search.jpg" alt="" />
+                </button>
+                <button type="button" class="gallery-thumb" data-src="assets/piraja-vr/piraja-alert-bugle.jpg" data-alt="2 de Julho VR — Guard Bugle Alert">
+                  <img src="assets/piraja-vr/piraja-alert-bugle.jpg" alt="" />
+                </button>
+                <button type="button" class="gallery-thumb" data-src="assets/piraja-vr/piraja-hiding-grass.jpg" data-alt="2 de Julho VR — Hiding in Tall Grass">
+                  <img src="assets/piraja-vr/piraja-hiding-grass.jpg" alt="" />
+                </button>
+                <button type="button" class="gallery-thumb" data-src="assets/piraja-vr/piraja-dialogue.jpg" data-alt="2 de Julho VR — Maria Quitéria Story Dialogue">
+                  <img src="assets/piraja-vr/piraja-dialogue.jpg" alt="" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Japanese Editorial Spec Sheet -->
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <div class="spec-key" data-i18n="vr.specStudioK">期間・参画先</div>
+              <div class="spec-val" data-i18n="vr.specStudioV">2024年11月 – 2025年3月（Jideuan Studios）</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-key" data-i18n="vr.specRoleK">体制・主担当</div>
+              <div class="spec-val" data-i18n="vr.specRoleV">プログラマー2名（敵ステルスAI主担当＋全般実装）</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-key" data-i18n="vr.specPlatK">対応プラットフォーム</div>
+              <div class="spec-val mono" data-i18n="vr.specPlatV">Meta Quest 2 / 3（Standalone VR）</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-key" data-i18n="vr.specStackK">使用技術</div>
+              <div class="spec-val mono" data-i18n="vr.specStackV">Unity, C#, VR, Unity Editor (Gizmos / Handles)</div>
+            </div>
+          </div>
+
+          <div class="highlights-grid">
+            <div class="highlight-item">
+              <div class="highlight-num">01 / STEALTH AI ARCHITECTURE</div>
+              <h4 class="highlight-head" data-i18n="vr.h1Title">VRステルス向け敵AI・プレイヤー検知と警戒ステート設計</h4>
+              <p class="highlight-body" data-i18n="vr.h1Body">
+                敵兵の巡回・プレイヤー視認/検知・警戒段階の遷移・捜索や警報反応といったステルスゲームの核となるAIステートマシンを設計・実装し、VR空間で緊張感のある潜入体験を構築。
+              </p>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-num">02 / UNITY EDITOR TOOLS &amp; VR SUPPORT</div>
+              <h4 class="highlight-head" data-i18n="vr.h2Title">Unityエディタ拡張（巡回ルート・視界可視化ツール）と横断実装</h4>
+              <p class="highlight-body" data-i18n="vr.h2Body">
+                Sceneビュー上で巡回ウェイポイントの配置・進行方向や敵の視界範囲を直感的に編集・可視化できるカスタムエディタツール（Handles / Gizmos）を開発。2名体制での周辺ゲームプレイ実装も担当。
+              </p>
+            </div>
+          </div>
+
+          <div class="flagship-footer">
+            <p class="nda-note" data-i18n="vr.galleryNote">
+              スクリーンショット（6枚・クリックで切替）：Unityエディタ用巡回ルート/視界ツール &amp; VR実機画面
+            </p>
+            <a class="text-link" href="https://jogosuneb.itch.io/2-de-julho-a-batalha-de-piraja-vr" target="_blank" rel="noopener noreferrer" data-i18n="vr.linkLabel">
+              プロジェクトページ（itch.io） ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- COMMERCIAL PROJECT 05: BOICORÁ (SHIPPED FREELANCE TITLE) -->
+        <article class="flagship-card">
+          <div class="flagship-top">
+            <div class="flagship-summary">
+              <div>
+                <div class="nda-row">
+                  <span class="badge badge-ink" data-i18n="boi.badgeNum">05 · 商業リリース作品</span>
+                  <span class="badge badge-accent" data-i18n="boi.badgeType">2023年7月 – 11月（フリーランス）</span>
+                </div>
+                <h3 class="flagship-title" data-i18n="boi.title">
+                  BOICORÁ — 分数パズル・スネーク教育ゲーム
+                </h3>
+                <p class="flagship-subtitle" data-i18n="boi.subtitle">
+                  初の商業ゲーム開発案件（ブラジリア大学 / MGames 公開作品）。スネークゲームに円グラフ分数の加算・等価分数ミッションを融合し、単独プログラマーとして企画実装から3プラットフォーム配信まで完遂。
+                </p>
+              </div>
+
+              <div class="tags-row">
+                <span class="badge badge-subtle">Unity</span>
+                <span class="badge badge-subtle">C#</span>
+                <span class="badge badge-subtle">Sole Programmer</span>
+                <span class="badge badge-subtle">WebGL</span>
+                <span class="badge badge-subtle">Windows</span>
+                <span class="badge badge-subtle">Android</span>
+              </div>
+            </div>
+
+            <!-- Interactive 4-Screenshot Shipped Build Gallery -->
+            <div class="gallery-wrap" data-gallery="boicora">
+              <div class="gallery-stage">
+                <img data-gallery-stage src="assets/boicora/boicora-title.jpg" alt="BOICORÁ Title Screen" />
+              </div>
+              <div class="gallery-thumbs" role="group" aria-label="BOICORÁ screenshots">
+                <button type="button" class="gallery-thumb is-active" data-src="assets/boicora/boicora-title.jpg" data-alt="BOICORÁ Title Screen">
+                  <img src="assets/boicora/boicora-title.jpg" alt="" />
+                </button>
+                <button type="button" class="gallery-thumb" data-src="assets/boicora/boicora-gameplay-01.jpg" data-alt="BOICORÁ Gameplay — Teal Grid (3 2/8)">
+                  <img src="assets/boicora/boicora-gameplay-01.jpg" alt="" />
+                </button>
+                <button type="button" class="gallery-thumb" data-src="assets/boicora/boicora-gameplay-02.jpg" data-alt="BOICORÁ Gameplay — New Mission (3 3/8)">
+                  <img src="assets/boicora/boicora-gameplay-02.jpg" alt="" />
+                </button>
+                <button type="button" class="gallery-thumb" data-src="assets/boicora/boicora-gameplay-03.jpg" data-alt="BOICORÁ Gameplay — Pink Grid (3 7/8)">
+                  <img src="assets/boicora/boicora-gameplay-03.jpg" alt="" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Japanese Editorial Spec Sheet -->
+          <div class="spec-grid">
+            <div class="spec-cell">
+              <div class="spec-key" data-i18n="boi.specPeriodK">制作期間</div>
+              <div class="spec-val" data-i18n="boi.specPeriodV">2023年7月 – 2023年11月（5ヶ月）</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-key" data-i18n="boi.specRoleK">担当範囲</div>
+              <div class="spec-val" data-i18n="boi.specRoleV">単独プログラマー（Unity / C# · 全工程担当）</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-key" data-i18n="boi.specPlatK">配信プラットフォーム</div>
+              <div class="spec-val mono" data-i18n="boi.specPlatV">Web / Windows / Android（MGames 公開中）</div>
+            </div>
+            <div class="spec-cell">
+              <div class="spec-key" data-i18n="boi.specTypeK">案件形態</div>
+              <div class="spec-val" data-i18n="boi.specTypeV">フリーランス商業案件（初のプロ作品）</div>
+            </div>
+          </div>
+
+          <div class="highlights-grid">
+            <div class="highlight-item">
+              <div class="highlight-num">01 / GAMEPLAY &amp; MATH LOGIC</div>
+              <h4 class="highlight-head" data-i18n="boi.h1Title">分数計算とスネーク挙動を融合したゲームロジック</h4>
+              <p class="highlight-body" data-i18n="boi.h1Body">
+                円の分数ピースを集めて帯分数・等価分数の目標値（例：3 2/8、3 7/8）を超過せずに厳密一致させる判定ロジック、グリッド移動、妨害キャラクター挙動を一貫して実装。
+              </p>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-num">02 / MULTI-PLATFORM DELIVERY</div>
+              <h4 class="highlight-head" data-i18n="boi.h2Title">単独プログラマーとして3プラットフォームへ出荷</h4>
+              <p class="highlight-body" data-i18n="boi.h2Body">
+                設計からデバッグ、ビルド出力まで全プログラム工程を1人で完遂。Web・Windows・Android の各入力方式（キーボード／タッチ）と画面比率に対応し、教育プラットフォーム MGames にて公開。
+              </p>
+            </div>
+          </div>
+
+          <div class="flagship-footer">
+            <p class="nda-note" data-i18n="boi.galleryNote">
+              スクリーンショット（クリックで切替）：タイトル画面 / 分数ミッション / 各ステージ
+            </p>
+            <a class="text-link" href="https://mgames.com.br/boicora/" target="_blank" rel="noopener noreferrer" data-i18n="boi.linkLabel">
+              プロジェクトページ・プレイ（MGames） ↗
+            </a>
+          </div>
+        </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SELECTED WORKS (PERSONAL / PUBLIC CODE) ================= -->
+    <section id="works" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 class="section-title" data-i18n="works.heading">個人・ゲームジャム制作（公開コード）</h2>
+            <span class="section-sub" data-i18n="works.sub">SELECTED WORKS &amp; PUBLIC CODE</span>
+          </div>
+          <span class="section-index">02 / PUBLIC CODE</span>
+        </div>
+
+        <p style="margin: -1rem 0 1.5rem; font-size: 0.84rem; color: var(--muted);" data-i18n="works.note">
+          GitHub でソースコードを公開しているゲームジャム・個人制作作品
+        </p>
+
+        <div class="works-grid">
+          <!-- WORK 01: KING'S PAWN (LUA / LOVE2D / TCP MULTIPLAYER) -->
+          <article class="work-card">
+            <div class="work-media">
+              <img class="pixel-art" src="assets/kingspawn/kingspawn-preview.png" alt="King's Pawn — 4-Player Hex-Grid Strategy Game in Lua & LÖVE2D" />
+              <span class="work-num">01</span>
+            </div>
+
+            <div class="work-body">
+              <div>
+                <h3 class="work-title" data-i18n="w1.title">King's Pawn</h3>
+                <p class="work-sub" data-i18n="w1.sub">4人対戦ヘックス盤面ストラテジー · Facens 第15回ゲームジャム（2022年11月）</p>
+                <p class="work-desc" data-i18n="w1.desc">
+                  Lua と LÖVE2D で制作したファンタジー風ヘックスタイル戦略ゲーム。server.lua / client.lua による独自 TCP クライアント・サーバー通信を実装し、4人でのターン制オンライン対戦を実現。
+                </p>
+              </div>
+
+              <div class="work-meta">
+                <div class="work-meta-row">
+                  <span data-i18n="w1.periodK">制作時期</span>
+                  <span data-i18n="w1.periodV">2022年11月（Facens 第15回ゲームジャム）</span>
+                </div>
+                <div class="work-meta-row">
+                  <span data-i18n="w1.roleK">技術ポイント</span>
+                  <span data-i18n="w1.roleV">独自 TCP サーバー/クライアント通信・ヘックス盤面設計</span>
+                </div>
+                <div class="tags-row">
+                  <span class="badge badge-subtle">Lua</span>
+                  <span class="badge badge-subtle">LÖVE2D</span>
+                  <span class="badge badge-subtle">TCP Multiplayer</span>
+                  <span class="badge badge-subtle">Hex Strategy</span>
+                </div>
+                <div class="work-card-footer">
+                  <span class="mono" style="color: var(--muted);">FACENS GAME JAM</span>
+                  <a class="text-link" href="https://github.com/naoko-hirose/KingsPawn" target="_blank" rel="noopener noreferrer" data-i18n="w1.linkLabel">
+                    GitHub でコードを見る ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- WORK 02: ENTNEKO (C++ HEADER-ONLY ECS LIBRARY) -->
+          <article class="work-card">
+            <div class="work-media" style="background: var(--surface); padding: 1.25rem;">
+              <img class="pixel-art" style="object-fit: contain;" src="assets/entneko/entneko-logo.png" alt="entneko — Header-Only C++ ECS Library Logo" />
+              <span class="work-num">02</span>
+            </div>
+
+            <div class="work-body">
+              <div>
+                <h3 class="work-title" data-i18n="w2.title">entneko</h3>
+                <p class="work-sub" data-i18n="w2.sub">C++ シングルヘッダー ECS ライブラリ · 個人エンジン開発向け（2022年12月）</p>
+                <p class="work-desc" data-i18n="w2.desc">
+                  自作ゲームエンジン開発の中で「シンプルで直感的に使えるECS」を目指して設計した stb 風シングルヘッダー（entneko.h）C++ ライブラリ。テンプレートによる型安全なコンポーネント追加・参照・クエリ反復を最小構成で実装。
+                </p>
+              </div>
+
+              <div class="work-meta">
+                <div class="work-meta-row">
+                  <span data-i18n="w2.periodK">制作時期</span>
+                  <span data-i18n="w2.periodV">2022年12月（個人開発・OSS）</span>
+                </div>
+                <div class="work-meta-row">
+                  <span data-i18n="w2.roleK">技術ポイント</span>
+                  <span data-i18n="w2.roleV">stb 風シングルヘッダー設計・C++ テンプレートクエリ・CMake</span>
+                </div>
+                <div class="tags-row">
+                  <span class="badge badge-subtle">C++</span>
+                  <span class="badge badge-subtle">Header-Only</span>
+                  <span class="badge badge-subtle">ECS Architecture</span>
+                  <span class="badge badge-subtle">CMake</span>
+                </div>
+                <div class="work-card-footer">
+                  <span class="mono" style="color: var(--muted);">OPEN SOURCE LIBRARY</span>
+                  <a class="text-link" href="https://github.com/naoko-hirose/entneko" target="_blank" rel="noopener noreferrer" data-i18n="w2.linkLabel">
+                    GitHub でコードを見る ↗
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TECHNICAL LAB & SKILLS ================= -->
+    <section id="lab-skills" class="section">
+      <div class="container split-grid">
+        <!-- Technical Lab -->
+        <div>
+          <div class="section-header" style="margin-bottom: 1.25rem;">
+            <div class="section-title-group">
+              <h2 class="section-title" data-i18n="lab.heading">技術デモ・低レイヤー研究</h2>
+              <span class="section-sub" data-i18n="lab.sub">TECHNICAL LAB &amp; R&amp;D</span>
+            </div>
+          </div>
+
+          <div class="editorial-list">
+            <div class="editorial-row lab-row">
+              <div class="lab-left">
+                <span class="badge badge-accent">GRAPHICS</span>
+                <span class="lab-title" data-i18n="lab.l1Title">OpenGL / Vulkan レンダラ・エンジン設計研究</span>
+              </div>
+              <span class="lab-meta" data-i18n="lab.l1Meta">C++ · 描画パイプライン・シェーダー・構造検証</span>
+            </div>
+            <div class="editorial-row lab-row">
+              <div class="lab-left">
+                <span class="badge badge-accent">HOMEBREW</span>
+                <span class="lab-title" data-i18n="lab.l2Title">コンソール自作開発（PS1 / GBA / PSP Homebrew）</span>
+              </div>
+              <span class="lab-meta" data-i18n="lab.l2Meta">C / C++ · ハードウェア制約下での低レイヤー実験</span>
+            </div>
+            <div class="editorial-row lab-row">
+              <div class="lab-left">
+                <span class="badge badge-accent">TOOLING</span>
+                <span class="lab-title" data-i18n="lab.l3Title">Unity エディタ拡張（巡回ルート・視界範囲可視化）</span>
+              </div>
+              <span class="lab-meta" data-i18n="lab.l3Meta">C# / Unity Editor · Sceneビュー Handles &amp; Gizmos</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skills Matrix -->
+        <div>
+          <div class="section-header" style="margin-bottom: 1.25rem;">
+            <div class="section-title-group">
+              <h2 class="section-title" data-i18n="skills.heading">技術スタック</h2>
+              <span class="section-sub" data-i18n="skills.sub">SKILLS &amp; ENVIRONMENT</span>
+            </div>
+          </div>
+
+          <div class="editorial-list">
+            <div class="editorial-row">
+              <div class="skill-cat" data-i18n="skills.s1Cat">実務・メイン開発（PRODUCTION）</div>
+              <div class="skill-items" data-i18n="skills.s1Val">C#, Unity, Nintendo Switch (SDK), VR (Meta Quest), JavaScript (Cocos), Git, ネットワーク通信層・プロトコル解析</div>
+            </div>
+            <div class="editorial-row">
+              <div class="skill-cat" data-i18n="skills.s2Cat">低レイヤー・個人研究（ENGINE / R&amp;D）</div>
+              <div class="skill-items" data-i18n="skills.s2Val">C / C++ (ECS / CMake), OpenGL, Vulkan (基礎), Lua (LÖVE2D), PS1 / GBA / PSP Homebrew, Unityエディタ拡張</div>
+            </div>
+            <div class="editorial-row">
+              <div class="skill-cat" data-i18n="skills.s3Cat">言語・コミュニケーション（LANGUAGES）</div>
+              <div class="skill-items" data-i18n="skills.s3Val">ポルトガル語（ネイティブ）、英語（ビジネスレベル：読み書き・会話可）、日本語（JLPT N5取得・N3受験済／結果待ち）</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROFILE & CONTACT ================= -->
+    <section id="profile" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 class="section-title" data-i18n="profile.heading">プロフィール・連絡先</h2>
+            <span class="section-sub" data-i18n="profile.sub">PROFILE &amp; CONTACT</span>
+          </div>
+          <span class="section-index">03 / CONTACT</span>
+        </div>
+
+        <div class="profile-card">
+          <div class="profile-bio">
+            <h3 data-i18n="profile.bioHead">自己紹介</h3>
+            <p data-i18n="profile.bioP1">
+              複雑な仕様やドキュメントのない環境でも、原因を構造的に切り分けて解決までやり抜くことを強みとするゲームプログラマーです。
+            </p>
+            <p data-i18n="profile.bioP2">
+              単独プログラマーとして商業タイトル（O Bom de Trânsito、BOICORÁ）を一から完遂した経験に加え、2年間の Cocos → Unity 大規模移行における通信プロトコル解析、Nintendo Switch 移植復旧、Meta Quest VR 向け敵ステルスAI・エディタ拡張開発まで幅広く携わってきました。日本のゲーム開発現場でも、技術力と誠実なコミュニケーションでチームに貢献したいと考えています。
+            </p>
+          </div>
+
+          <div class="contact-list">
+            <div class="contact-row">
+              <span class="contact-label" data-i18n="profile.fullNameK">本名 / NAME</span>
+              <div class="contact-value-stack">
+                <div class="contact-value" data-i18n="profile.fullNameV">エンリケ・カルヴァーリョ</div>
+                <div class="contact-value-sub" data-i18n="profile.fullNameSub">Henrique Carvalho</div>
+              </div>
+            </div>
+            <a class="contact-row" href="mailto:naoko.replicant@gmail.com">
+              <span class="contact-label" data-i18n="profile.emailK">EMAIL</span>
+              <span class="contact-value mono">naoko.replicant@gmail.com ↗</span>
+            </a>
+            <a class="contact-row" href="https://github.com/naoko-hirose" target="_blank" rel="noopener noreferrer">
+              <span class="contact-label" data-i18n="profile.githubK">GITHUB</span>
+              <span class="contact-value mono">github.com/naoko-hirose ↗</span>
+            </a>
+            <div class="contact-row">
+              <span class="contact-label" data-i18n="profile.locationK">LOCATION / VISA</span>
+              <span class="contact-value" data-i18n="profile.locationV">日本勤務希望（詳細は履歴書に記載）</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education Timeline -->
+        <div class="edu-block">
+          <div class="edu-header">
+            <h3 data-i18n="edu.heading">学歴</h3>
+            <span class="section-sub" data-i18n="edu.sub">EDUCATION</span>
+          </div>
+          <div class="editorial-list">
+            <div class="edu-row">
+              <span class="edu-period" data-i18n="edu.e1Period">2023 – 2026</span>
+              <div>
+                <div class="edu-school" data-i18n="edu.e1School">Facens（ファセンス大学）</div>
+                <div class="edu-program" data-i18n="edu.e1Program">Jogos Digitais（デジタルゲーム学科）</div>
+              </div>
+              <span class="badge badge-accent" data-i18n="edu.e1Status">卒業</span>
+            </div>
+            <div class="edu-row">
+              <span class="edu-period" data-i18n="edu.e2Period">2022 – 2023</span>
+              <div>
+                <div class="edu-school" data-i18n="edu.e2School">Facens（ファセンス大学）</div>
+                <div class="edu-program" data-i18n="edu.e2Program">Análise e Desenvolvimento de Sistemas（システム分析・開発学科）</div>
+              </div>
+              <span class="badge badge-subtle" data-i18n="edu.e2Status">デジタルゲーム学科へ転科</span>
+            </div>
+            <div class="edu-row">
+              <span class="edu-period" data-i18n="edu.e3Period">2018 – 2020</span>
+              <div>
+                <div class="edu-school" data-i18n="edu.e3School">ETEC Sales Gomes</div>
+                <div class="edu-program" data-i18n="edu.e3Program">Curso Técnico em Informática（情報技術専門課程）</div>
+              </div>
+              <span class="badge badge-accent" data-i18n="edu.e3Status">修了</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.left">© 2026 Naoko · Built with Pure Static HTML/CSS/JS for Neocities</span>
+      <span data-i18n="footer.right">PRINT / PDF READY</span>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js?v=13"></script>
+  <script>
+    // Lightweight thumbnail gallery switcher for all shipped project galleries
+    document.querySelectorAll("[data-gallery]").forEach((gallery) => {
+      const stage = gallery.querySelector("[data-gallery-stage]");
+      const thumbs = gallery.querySelectorAll(".gallery-thumb");
+      thumbs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!stage) return;
+          stage.src = btn.getAttribute("data-src");
+          stage.alt = btn.getAttribute("data-alt") || "";
+          thumbs.forEach((b) => b.classList.toggle("is-active", b === btn));
+        });
+      });
+    });
+  </script>
+</body>
+</html>
