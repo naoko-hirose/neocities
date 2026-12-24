@@ -1,78 +1,388 @@
-/* --- Game Entry --- */
+/* ============================================================
+   MEDIA LISTS — GAMES, TV, BOOKS & SERIES CARTRIDGE CARDS
+   ============================================================ */
+
+/* Compact Filter / Control Bar (Games page) */
+.control-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    background: #f1f7ff;
+    border: 1.5px solid #cde0fa;
+}
+
+.filter-tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.filter-pill {
+    padding: 5px 11px;
+    border-radius: var(--radius-pill);
+    background: #ffffff;
+    border: 1px solid #c3d8f8;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--indigo-muted);
+    cursor: pointer;
+    transition: all 0.14s ease;
+}
+
+.filter-pill:hover {
+    border-color: var(--indigo-bright);
+    color: var(--indigo-primary);
+}
+
+.filter-pill.is-active {
+    background: var(--indigo-primary);
+    border-color: #3641be;
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(78, 89, 232, 0.25);
+}
+
+.control-inputs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex: 1;
+    justify-content: flex-end;
+    min-width: 200px;
+}
+
+.retro-input,
+.retro-select {
+    font-family: var(--font-ui);
+    font-size: 12.5px;
+    padding: 6px 10px;
+    border-radius: 9px;
+    border: 1.5px solid #c3d8f8;
+    background: #ffffff;
+    color: var(--indigo-deep);
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.retro-input {
+    min-width: 150px;
+    flex: 1;
+    max-width: 240px;
+}
+
+.retro-input:focus,
+.retro-select:focus {
+    border-color: var(--indigo-primary);
+    box-shadow: 0 0 0 3px rgba(78, 89, 232, 0.14);
+}
+
+/* Media Card List */
+.media-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
 .game-entry {
     display: flex;
-    border: 1px dotted var(--pastel-purple);
-    padding: 10px;
-    margin-bottom: 15px;
-    transition: background-color 0.2s;
-}
-.game-entry:hover {
-    background-color: #c9fdff33; 
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px;
+    border-radius: var(--radius-card);
+    background: var(--card-bg);
+    border: 1.5px solid #cfe1fa;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.game-entry:hover {
+    transform: translateY(-1px);
+    border-color: #93b5f4;
+    background: var(--card-hover);
+    box-shadow: 0 6px 16px rgba(41, 48, 107, 0.09);
+}
+
+.game-entry-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    color: inherit;
+}
+
+.game-entry-link:hover {
+    color: inherit;
+}
+
+.game-entry.is-locked {
+    background: #f7f9fd;
+    border-style: dashed;
+    border-color: #ccd6ec;
+}
+
+.game-entry.is-locked .game-title {
+    color: var(--indigo-muted);
+}
+
+/* Cover Art Frame */
 .game-cover {
     flex-shrink: 0;
-    margin-right: 15px;
+    width: 86px;
+    height: 108px;
+    padding: 3px;
+    border-radius: 9px;
+    background: linear-gradient(180deg, #eff6ff 0%, #dcebff 100%);
+    border: 1px solid #c1d7f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
 }
+
 .game-cover img {
-    width: 100px;
-    height: 100px;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    border: 1px solid var(--pastel-purple);
+    border-radius: 6px;
     display: block;
+    background: #e9f2ff;
 }
 
-.game-title {
-    font-size: 18px;
-    margin: 0 0 5px 0;
-    font-weight: normal;
-}
-.game-title a {
-    color: var(--deep-indigo);
-    text-decoration: none;
-}
-.game-title a:hover {
-    color: var(--neon-magenta);
-    text-decoration: underline;
-    background: transparent;
-}
-
-.game-meta {
+.game-cover.is-missing::after {
+    content: "NO IMG";
+    font-family: var(--font-pixel);
     font-size: 11px;
-    margin-bottom: 10px;
-    color: var(--pastel-purple);
+    color: var(--indigo-muted);
 }
 
-.game-comment {
-    margin: 0;
+.game-cover.is-missing img {
+    display: none;
 }
 
 .game-details {
     flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
-/* --- Game Progress Bar --- */
+.game-title-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.game-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.38;
+    color: var(--indigo-deep);
+    word-break: break-word;
+}
+
+.game-title a {
+    color: inherit;
+}
+
+.game-title a:hover {
+    color: var(--indigo-primary);
+}
+
+/* Metadata Badges */
+.game-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-family: var(--font-pixel);
+    font-size: 11px;
+}
+
+.meta-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: #edf4ff;
+    border: 1px solid #c7dcf9;
+    color: var(--indigo-primary);
+    line-height: 1.4;
+}
+
+.meta-pill.platform-ps {
+    background: #eceeff;
+    border-color: #c2c8ff;
+    color: #3944c4;
+}
+
+.meta-pill.platform-nintendo {
+    background: #ffeaf4;
+    border-color: #ffbddc;
+    color: #be2b6f;
+}
+
+.meta-pill.platform-retro {
+    background: #fff6db;
+    border-color: #f3d77f;
+    color: #8f6400;
+}
+
+.meta-pill.platform-pc {
+    background: #e4fbf7;
+    border-color: #9dece0;
+    color: #0e746c;
+}
+
+.meta-pill.is-date {
+    background: #f5f7fc;
+    border-color: #d8e1f3;
+    color: var(--indigo-muted);
+}
+
+.meta-pill.is-clear {
+    background: linear-gradient(90deg, #dcfef0 0%, #d8f7ff 100%);
+    border-color: #7ee3c3;
+    color: #0f7657;
+}
+
+.meta-pill.is-locked {
+    background: #f0f2f8;
+    border-color: #d4dae8;
+    color: #7d86a8;
+}
+
+.game-comment {
+    margin: 2px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--indigo-deep);
+}
+
+.game-comment.is-empty {
+    color: #a4b0d4;
+    font-family: var(--font-pixel);
+    font-size: 11.5px;
+}
+
+/* Progress Bar — Segmented Handheld XP / Episode Gauge */
+.progress-wrap {
+    margin-top: 2px;
+}
+
 .game-progress {
     position: relative;
     width: 100%;
-    height: 8px;
-    background-color: #f0eaff;
-    border: 1px solid var(--pastel-purple);
-    border-radius: 4px;
+    height: 11px;
+    background: #eaf2ff;
+    border: 1px solid #bdd4f7;
+    border-radius: var(--radius-pill);
     overflow: hidden;
-    margin-top: 5px;
+    box-shadow: inset 0 1px 2px rgba(37, 43, 92, 0.08);
 }
 
 .game-progress-fill {
     height: 100%;
-    background-color: var(--neon-magenta);
-    transition: width 0.4s ease;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, #5ce6d8 0%, #5c73ff 60%, #ff7ab8 100%);
+    transition: width 0.45s ease;
+    position: relative;
 }
 
-.game-progress-text {
-    display: block;
-    font-size: 11px;
-    color: var(--pastel-purple);
+.game-progress-fill::after {
+    content: "";
+    position: absolute;
+    inset: 1px 2px auto 2px;
+    height: 3px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.55);
+}
+
+.progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-top: 4px;
-    text-align: right;
+    font-family: var(--font-pixel);
+    font-size: 11px;
+    color: var(--indigo-muted);
+}
+
+/* Series Detail Header Card (sakuhin.html) */
+.series-summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px;
+    margin-bottom: 18px;
+    border-radius: 13px;
+    background: linear-gradient(135deg, #f0f7ff 0%, #f8f2ff 100%);
+    border: 1.5px solid #c7ddfa;
+}
+
+.series-summary .game-cover {
+    width: 78px;
+    height: 98px;
+}
+
+.series-summary-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.series-summary-title {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--indigo-deep);
+}
+
+.series-summary-desc {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    color: var(--indigo-muted);
+}
+
+@media (max-width: 600px) {
+    .control-bar {
+        padding: 10px;
+    }
+
+    .control-inputs {
+        width: 100%;
+        justify-content: stretch;
+    }
+
+    .retro-input {
+        max-width: none;
+    }
+
+    .game-entry {
+        padding: 10px;
+        gap: 11px;
+    }
+
+    .game-cover {
+        width: 70px;
+        height: 88px;
+    }
+
+    .game-title {
+        font-size: 14.5px;
+    }
+
+    .series-summary {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }

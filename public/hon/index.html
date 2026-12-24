@@ -4,88 +4,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>なおこ</title>
+    <title>本 | なおこ</title>
     <link rel="stylesheet" type="text/css" href="/style/style.css">
     <link rel="stylesheet" type="text/css" href="/style/profile.css">
+    <link rel="stylesheet" type="text/css" href="/style/post.css">
     <link rel="stylesheet" type="text/css" href="/style/game.css">
     <link rel="icon" type="image/x-icon" href="/images/favicon.png">
-    <script src="/profile.js"></script>
-    <script>
-        fetch("./data.json")
-            .then(response => response.json())
-            .then(data => {
-                const readingList = document.getElementById("reading-list");
-                const completedList = document.getElementById("completed-list");
-                const template = document.getElementById("game-entry-template");
-
-                console.log(data);  
-                document.querySelector('#reading').innerHTML += ": " + data.reading.length;
-                document.querySelector('#completed').innerHTML += ": " + data.completed.length;
-
-                data.reading.forEach(e => {
-                    const clone = template.content.cloneNode(true);
-                    clone.querySelector(".game-img").src = e.cover;
-                    clone.querySelector(".game-link").textContent = e.title;
-                    clone.querySelector(".game-chapters").textContent = `// CHAPTERS: ${e.read}/${e.total == -1 ? "-" : e.total}`;
-                    clone.querySelector(".game-comment").textContent = e.comment;
-                    readingList.appendChild(clone);
-                });
-
-                data.completed.forEach(e => {
-                    const clone = template.content.cloneNode(true);
-                    clone.querySelector(".game-img").src = e.cover;
-                    clone.querySelector(".game-link").textContent = e.title;
-                    clone.querySelector(".game-chapters").textContent = `// CHAPTERS: ${e.read}/${e.total == -1 ? "-" : e.total}`;
-                    clone.querySelector(".game-comment").textContent = e.comment;
-                    completedList.appendChild(clone);
-                });
-            });
-    </script>
+    <script src="/profile.js" defer></script>
 </head>
 
-<body>
+<body data-page="hon">
+    <div class="portable-shell">
+        <div class="deck-body">
+            <aside class="device-sidebar" id="sidebar">
+                <div class="vertical-header">本</div>
+            </aside>
 
-    <table class="main-layout-table">
-        <tr>
-            <td class="sidebar" id="sidebar">
-                <div class="vertical-header">
-                    本
-                </div>
-            </td>
-
-            <td class="main-content">
-
+            <main class="lcd-screen">
                 <div class="page-title">
-                    <h1>本</h1>
-                    <span>読了済みと読書中の本のリスト。</span>
+                    <div class="page-title-main">
+                        <h1>本</h1>
+                        <span class="page-desc">読了済みと読書中の本のリスト。</span>
+                    </div>
+                    <span class="page-title-badge" id="book-total-badge">BOOKSHELF // --</span>
                 </div>
 
-                <template id="game-entry-template">
-                    <div class="game-entry">
+                <template id="book-entry-template">
+                    <article class="game-entry">
                         <div class="game-cover">
-                            <img src="" class="game-img">
+                            <img src="" alt="" class="game-img" loading="lazy">
                         </div>
                         <div class="game-details">
-                            <h3 class="game-title"><a href="#" class="game-link"></a></h3>
+                            <h3 class="game-title"></h3>
                             <div class="game-meta">
-                                <span class="game-chapters"></span>
+                                <span class="meta-pill book-chapters"></span>
+                            </div>
+                            <div class="progress-wrap">
+                                <div class="game-progress">
+                                    <div class="game-progress-fill" style="width: 0%;"></div>
+                                </div>
                             </div>
                             <p class="game-comment"></p>
                         </div>
-                    </div>
+                    </article>
                 </template>
 
-                <p class="end-of-list" id="reading">// 読書中</p>
+                <section>
+                    <div class="section-bar is-active-status">
+                        <span class="section-bar-label">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span>READING // 読書中</span>
+                        </span>
+                        <span class="section-count-pill" id="reading-count">0</span>
+                    </div>
+                    <div id="reading-list" class="media-list"></div>
+                </section>
 
-                <div id="reading-list"></div>
+                <section>
+                    <div class="section-bar">
+                        <span class="section-bar-label">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span>COMPLETED // 読了済み</span>
+                        </span>
+                        <span class="section-count-pill" id="completed-count">0</span>
+                    </div>
+                    <div id="completed-list" class="media-list"></div>
+                </section>
+            </main>
+        </div>
+    </div>
 
-                <p class="end-of-list" id="completed">// 読了済み</p>
+    <script>
+        (function () {
+            const loadJson = window.naokoFetchJson
+                ? window.naokoFetchJson('/hon/data.json')
+                : fetch('./data.json').then(response => response.json());
 
-                <div id="completed-list"></div>
-            </td>
-        </tr>
-    </table>
+            loadJson.then(data => {
+                const readingList = document.getElementById('reading-list');
+                const completedList = document.getElementById('completed-list');
+                const template = document.getElementById('book-entry-template');
+                if (!readingList || !completedList || !template) return;
 
+                readingList.innerHTML = '';
+                completedList.innerHTML = '';
+
+                document.getElementById('reading-count').textContent = data.reading.length;
+                document.getElementById('completed-count').textContent = data.completed.length;
+                document.getElementById('book-total-badge').textContent =
+                    `READING ${data.reading.length} / DONE ${data.completed.length}`;
+
+                function renderEntry(e, isDone) {
+                    const clone = template.content.cloneNode(true);
+                    const coverBox = clone.querySelector('.game-cover');
+                    const img = clone.querySelector('.game-img');
+                    if (!e.cover) {
+                        coverBox.classList.add('is-missing');
+                    } else {
+                        img.src = e.cover;
+                        img.alt = e.title;
+                        img.addEventListener('error', () => coverBox.classList.add('is-missing'));
+                    }
+
+                    clone.querySelector('.game-title').textContent = e.title;
+
+                    const totalLabel = e.total === -1 ? '-' : e.total;
+                    const chBadge = clone.querySelector('.book-chapters');
+                    chBadge.textContent = `CHAPTERS: ${e.read} / ${totalLabel}`;
+                    if (isDone) chBadge.classList.add('is-clear');
+
+                    const fill = clone.querySelector('.game-progress-fill');
+                    if (e.total > 0) {
+                        const pct = Math.min(100, Math.round((e.read / e.total) * 100));
+                        fill.style.width = `${pct}%`;
+                    } else {
+                        clone.querySelector('.progress-wrap').style.display = 'none';
+                    }
+
+                    const commentEl = clone.querySelector('.game-comment');
+                    const trimmed = (e.comment || '').trim();
+                    if (!trimmed || trimmed === '---') {
+                        commentEl.textContent = '// NO COMMENT';
+                        commentEl.classList.add('is-empty');
+                    } else {
+                        commentEl.textContent = trimmed;
+                    }
+                    return clone;
+                }
+
+                if (data.reading.length === 0) {
+                    readingList.innerHTML = '<div class="empty-slot">読書中の本はありません</div>';
+                } else {
+                    data.reading.forEach(e => readingList.appendChild(renderEntry(e, false)));
+                }
+
+                if (data.completed.length === 0) {
+                    completedList.innerHTML = '<div class="empty-slot">EMPTY SAVE SLOT // 読了済みの本はまだありません</div>';
+                } else {
+                    data.completed.forEach(e => completedList.appendChild(renderEntry(e, true)));
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>

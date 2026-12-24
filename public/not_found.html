@@ -4,39 +4,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>なおこ</title>
-    <link rel="stylesheet" type="text/css" href="style.css">
-    <link rel="stylesheet" type="text/css" href="profile.css">
-    <link rel="stylesheet" type="text/css" href="post.css">
-    <link rel="icon" type="image/x-icon" href="images/favicon.png">
-    <script src="profile.js"></script>
+    <title>404 Not Found | なおこ</title>
+    <link rel="stylesheet" type="text/css" href="/style/style.css">
+    <link rel="stylesheet" type="text/css" href="/style/profile.css">
+    <link rel="stylesheet" type="text/css" href="/style/post.css">
+    <link rel="stylesheet" type="text/css" href="/style/game.css">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.png">
+    <script src="/profile.js" defer></script>
 </head>
 
-<body>
+<body data-page="notfound">
+    <div class="portable-shell">
+        <div class="deck-body">
+            <aside class="device-sidebar" id="sidebar">
+                <div class="vertical-header">なおこ</div>
+            </aside>
 
-    <table class="main-layout-table">
-        <tr>
-            <!-- ================================== -->
-            <!--  SIDEBAR / VERTICAL NAVIGATION   -->
-            <!-- ================================== -->
-            <td class="sidebar" id="sidebar">
-                <div class="vertical-header">
-                    なおこ
-                </div>
-            </td>
-
-            <!-- ================================== -->
-            <!--        MAIN CONTENT AREA           -->
-            <!-- ================================== -->
-            <td class="main-content">
+            <main class="lcd-screen">
                 <div class="page-title">
-                    <h1>Page Not Found // ページが見つかりません</h1>
-                    <span>お探しのページは存在しないか、移動された可能性があります。他のページもぜひご覧ください。</span>
+                    <div class="page-title-main">
+                        <h1>Page Not Found</h1>
+                        <span class="page-desc">ページが見つかりません</span>
+                    </div>
+                    <span class="page-title-badge">ERR // 404</span>
                 </div>
-            </td>
-        </tr>
-    </table>
 
+                <div class="error-card">
+                    <span class="error-code">NO CARTRIDGE DETECTED // 404</span>
+                    <h2>お探しのデータが見つかりませんでした</h2>
+                    <p>
+                        お探しのページは存在しないか、移動された可能性があります。
+                        上のメニュー、または下のボタンから他のページをご覧ください。
+                    </p>
+                    <a class="retro-btn" href="/">◀ 日記（HOME）へ戻る</a>
+                </div>
+            </main>
+        </div>
+    </div>
 </body>
 
 </html>

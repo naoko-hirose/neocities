@@ -4,159 +4,222 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>なおこ</title>
+    <title>日記 | なおこ</title>
     <link rel="stylesheet" type="text/css" href="/style/style.css">
     <link rel="stylesheet" type="text/css" href="/style/profile.css">
     <link rel="stylesheet" type="text/css" href="/style/post.css">
+    <link rel="stylesheet" type="text/css" href="/style/game.css">
     <link rel="icon" type="image/x-icon" href="/images/favicon.png">
-    <script src="/profile.js"></script>
+    <script src="/profile.js" defer></script>
 </head>
 
-<body>
+<body data-page="diary">
+    <div class="portable-shell">
+        <div class="deck-body">
+            <aside class="device-sidebar" id="sidebar">
+                <div class="vertical-header">日記</div>
+            </aside>
 
-    <table class="main-layout-table">
-        <tr>
-            <!-- ================================== -->
-            <!--  SIDEBAR / VERTICAL NAVIGATION   -->
-            <!-- ================================== -->
-            <td class="sidebar" id="sidebar">
-                <div class="vertical-header">
-                    日記
-                </div>
-            </td>
-
-            <!-- ================================== -->
-            <!--        MAIN CONTENT AREA           -->
-            <!-- ================================== -->
-            <td class="main-content">
+            <main class="lcd-screen">
                 <div class="page-title">
-                    <h1>日記</h1>
-                    <span>日々のこと、好きなもの、思ったこと。</span>
+                    <div class="page-title-main">
+                        <h1>日記</h1>
+                        <span class="page-desc">日々のこと、好きなもの、思ったこと。</span>
+                    </div>
+                    <span class="page-title-badge">LOG // 9 ENTRIES</span>
                 </div>
-                
-                <article class="blog-post">
-                    <h2 class="post-title"><a href="#">ゲームコレクション</a></h2>
-                    <div class="post-meta">
-                        // POSTED: 2025-09-08 // CATEGORY: GAMING //
-                    </div>
 
-                    <div class="post-image">
-                        <img src="images/posts/game_collection_250908.png">
-                    </div>
+                <div class="diary-feed">
+                    <article class="blog-post" id="yugioh-staples-261122">
+                        <header class="post-header">
+                            <h2 class="post-title"><a href="#yugioh-staples-261122">遊戯王の汎用カード</a></h2>
+                            <div class="post-meta">
+                                <span class="post-date">2026-11-22</span>
+                                <span class="post-cat" data-cat="CARD GAMES">CARD GAMES</span>
+                            </div>
+                        </header>
+                        <div class="post-body">
+                            <div class="post-gallery is-top-wide">
+                                <a class="post-gallery-item is-wide" href="/images/posts/yugioh_staples_261214_1.jpg" target="_blank" rel="noopener noreferrer" title="クリックで拡大">
+                                    <img src="/images/posts/yugioh_staples_261214_1.jpg" alt="増殖するG・灰流うらら・墓穴の指名者・無限泡影などの汎用カード">
+                                </a>
+                                <a class="post-gallery-item" href="/images/posts/yugioh_staples_261214_2.jpg" target="_blank" rel="noopener noreferrer" title="クリックで拡大">
+                                    <img src="/images/posts/yugioh_staples_261214_2.jpg" alt="賜炎の咎姫・アーゼウス・アクセスコード・トーカーなどのEX汎用カード">
+                                </a>
+                                <a class="post-gallery-item" href="/images/posts/yugioh_staples_261214_3.jpg" target="_blank" rel="noopener noreferrer" title="クリックで拡大">
+                                    <img src="/images/posts/yugioh_staples_261214_3.jpg" alt="ヒータ・サンライトウルフ・トロイメア・フェニックスなどのリンクモンスター">
+                                </a>
+                            </div>
+                            <div class="post-content">
+                                <p>
+                                    増殖するGや灰流うらら、無限泡影、墓穴の指名者などの手札誘発・汎用魔法罠と、
+                                    アーゼウスやアクセスコード・トーカー、咎姫あたりのEX汎用リンクカードを集めました。
+                                </p>
+                            </div>
+                        </div>
+                    </article>
 
-                    <div class="post-content">
-                        <p>
-                            今までのコレクション。
-                        </p>
-                    </div>
-                </article>
+                    <article class="blog-post" id="collection-update-260716">
+                        <header class="post-header">
+                            <h2 class="post-title"><a href="#collection-update-260716">コレクション更新</a></h2>
+                            <div class="post-meta">
+                                <span class="post-date">2026-07-16</span>
+                                <span class="post-cat" data-cat="GAMING">GAMING</span>
+                            </div>
+                        </header>
+                        <div class="post-body">
+                            <div class="post-gallery">
+                                <a class="post-gallery-item" href="/images/posts/collection_261214_1.jpg" target="_blank" rel="noopener noreferrer" title="クリックで拡大">
+                                    <img src="/images/posts/collection_261214_1.jpg" alt="PSP・PS2・PS3・PCゲームとルールブックの棚">
+                                </a>
+                                <a class="post-gallery-item" href="/images/posts/collection_261214_2.jpg" target="_blank" rel="noopener noreferrer" title="クリックで拡大">
+                                    <img src="/images/posts/collection_261214_2.jpg" alt="PS1ゲームと小説の棚">
+                                </a>
+                                <a class="post-gallery-item is-tall" href="/images/posts/collection_261214_3.jpg" target="_blank" rel="noopener noreferrer" title="クリックで拡大">
+                                    <img src="/images/posts/collection_261214_3.jpg" alt="Windows版 英雄伝説 空の軌跡 FC・SC・the 3rd パッケージ">
+                                </a>
+                            </div>
+                            <div class="post-content">
+                                <p>
+                                    ゲームと本のコレクションがだいぶ増えました！PSP・PS1〜PS3のソフトやPCのノベルゲー、
+                                    Windows版の『空の軌跡』三部作、それに本もいろいろ揃ってきて棚がぎっしりです。
+                                </p>
+                            </div>
+                        </div>
+                    </article>
 
-                <article class="blog-post">
-                    <h2 class="post-title"><a href="#">コレクション紹介：PS編</a></h2>
-                    <div class="post-meta">
-                        // POSTED: 2025-07-04 // CATEGORY: GAMING //
-                    </div>
+                    <article class="blog-post" id="game-collection-250908">
+                        <header class="post-header">
+                            <h2 class="post-title"><a href="#game-collection-250908">ゲームコレクション</a></h2>
+                            <div class="post-meta">
+                                <span class="post-date">2025-09-08</span>
+                                <span class="post-cat" data-cat="GAMING">GAMING</span>
+                            </div>
+                        </header>
+                        <div class="post-body">
+                            <div class="post-image">
+                                <img src="/images/posts/game_collection_250908.png" alt="今までのゲームコレクション">
+                            </div>
+                            <div class="post-content">
+                                <p>今までのコレクション。</p>
+                            </div>
+                        </div>
+                    </article>
 
-                    <div class="post-image">
-                        <img src="images/posts/ps1_collection.png">
-                    </div>
+                    <article class="blog-post" id="ps1-collection">
+                        <header class="post-header">
+                            <h2 class="post-title"><a href="#ps1-collection">コレクション紹介：PS編</a></h2>
+                            <div class="post-meta">
+                                <span class="post-date">2025-07-04</span>
+                                <span class="post-cat" data-cat="GAMING">GAMING</span>
+                            </div>
+                        </header>
+                        <div class="post-body">
+                            <div class="post-image">
+                                <img src="/images/posts/ps1_collection.png" alt="PS1ゲームのコレクション" loading="lazy">
+                            </div>
+                            <div class="post-content">
+                                <p>最近数年で集めた、好きなPS1ゲームのコレクションです。</p>
+                            </div>
+                        </div>
+                    </article>
 
-                    <div class="post-content">
-                        <p>
-                            最近数年で集めた、好きなPS1ゲームのコレクションです。
-                        </p>
-                    </div>
-                </article>
-                
-                <article class="blog-post">
-                    <h2 class="post-title"><a href="#">あたしのドコモ携帯</a></h2>
-                    <div class="post-meta">
-                        // POSTED: 2025-06-20 // CATEGORY: KEITAI //
-                    </div>
+                    <article class="blog-post" id="docomo-keitai">
+                        <header class="post-header">
+                            <h2 class="post-title"><a href="#docomo-keitai">あたしのドコモ携帯</a></h2>
+                            <div class="post-meta">
+                                <span class="post-date">2025-06-20</span>
+                                <span class="post-cat" data-cat="KEITAI">KEITAI</span>
+                            </div>
+                        </header>
+                        <div class="post-body">
+                            <div class="post-image">
+                                <img src="/images/posts/keitai.png" alt="シナモロールのシールでデコったドコモ折りたたみ携帯" loading="lazy">
+                            </div>
+                            <div class="post-content">
+                                <p>
+                                    ドコモの折りたたみ携帯を買って、シナモロールのシールでいっぱいにしました。とってもかわいいです！
+                                    （あと、小島秀夫の壁紙も貼ってます） (⁄ ⁄•⁄ω⁄•⁄ ⁄)♡
+                                </p>
+                            </div>
+                        </div>
+                    </article>
 
-                    <div class="post-image">
-                        <img src="images/posts/keitai.png">
-                    </div>
+                    <article class="blog-post" id="portable-collection">
+                        <header class="post-header">
+                            <h2 class="post-title"><a href="#portable-collection">コレクション紹介：携帯機編</a></h2>
+                            <div class="post-meta">
+                                <span class="post-date">2025-06-10</span>
+                                <span class="post-cat" data-cat="GAMING">GAMING</span>
+                            </div>
+                        </header>
+                        <div class="post-body">
+                            <div class="post-image">
+                                <img src="/images/posts/portable_collection.png" alt="携帯ゲーム機のコレクション" loading="lazy">
+                            </div>
+                            <div class="post-content">
+                                <p>最初に買った携帯ゲーム機は3DSでした。そこからいろいろと集め始めました。</p>
+                            </div>
+                        </div>
+                    </article>
 
-                    <div class="post-content">
-                        <p>
-                            ドコモの折りたたみ携帯を買って、シナモロールのシールでいっぱいにしました。とってもかわいいです！
-                            （あと、小島秀夫の壁紙も貼ってます） (⁄ ⁄•⁄ω⁄•⁄ ⁄)♡
-                        </p>
-                    </div>
-                </article>
-                
-                <article class="blog-post">
-                    <h2 class="post-title"><a href="#">コレクション紹介：携帯機編</a></h2>
-                    <div class="post-meta">
-                        // POSTED: 2025-06-10 // CATEGORY: GAMING //
-                    </div>
+                    <article class="blog-post" id="pink-psp">
+                        <header class="post-header">
+                            <h2 class="post-title"><a href="#pink-psp">ピンクのPSP</a></h2>
+                            <div class="post-meta">
+                                <span class="post-date">2025-03-23</span>
+                                <span class="post-cat" data-cat="GAMING">GAMING</span>
+                            </div>
+                        </header>
+                        <div class="post-body">
+                            <div class="post-image">
+                                <img src="/images/posts/pink_psp.png" alt="ピンクのPSP" loading="lazy">
+                            </div>
+                            <div class="post-content">
+                                <p>このピンクのPSPが大好きで、ずっと探していたけど、ついに手に入れました。</p>
+                            </div>
+                        </div>
+                    </article>
 
-                    <div class="post-image">
-                        <img src="images/posts/portable_collection.png">
-                    </div>
+                    <article class="blog-post" id="vanguard-deck">
+                        <header class="post-header">
+                            <h2 class="post-title"><a href="#vanguard-deck">ヴァンガードデッキ：大倉メグミ</a></h2>
+                            <div class="post-meta">
+                                <span class="post-date">2024-09-05</span>
+                                <span class="post-cat" data-cat="CARD GAMES">CARD GAMES</span>
+                            </div>
+                        </header>
+                        <div class="post-body">
+                            <div class="post-image">
+                                <img src="/images/posts/vanguard_deck.png" alt="大倉メグミのヴァンガードデッキ" loading="lazy">
+                            </div>
+                            <div class="post-content">
+                                <p>大倉メグミちゃんが大好きなので、新シーズンのヴァンガードデッキを買っちゃいました！</p>
+                            </div>
+                        </div>
+                    </article>
 
-                    <div class="post-content">
-                        <p>
-                            最初に買った携帯ゲーム機は3DSでした。そこからいろいろと集め始めました。
-                        </p>
-                    </div>
-                </article>
-                
-                <article class="blog-post">
-                    <h2 class="post-title"><a href="#">ピンクのPSP</a></h2>
-                    <div class="post-meta">
-                        // POSTED: 2025-03-23 // CATEGORY: GAMING //
-                    </div>
-
-                    <div class="post-image">
-                        <img src="images/posts/pink_psp.png">
-                    </div>
-
-                    <div class="post-content">
-                        <p>
-                            このピンクのPSPが大好きで、ずっと探していたけど、ついに手に入れました。
-                        </p>
-                    </div>
-                </article>
-                
-                <article class="blog-post">
-                    <h2 class="post-title"><a href="#">ヴァンガードデッキ：大倉メグミ</a></h2>
-                    <div class="post-meta">
-                        // POSTED: 2024-09-05 // CATEGORY: CARD GAMES //
-                    </div>
-
-                    <div class="post-image">
-                        <img src="images/posts/vanguard_deck.png">
-                    </div>
-
-                    <div class="post-content">
-                        <p>
-                            大倉メグミちゃんが大好きなので、新シーズンのヴァンガードデッキを買っちゃいました！
-                        </p>
-                    </div>
-                </article>
-                
-                <article class="blog-post">
-                    <h2 class="post-title"><a href="#">クラシック遊戯王カード</a></h2>
-                    <div class="post-meta">
-                        // POSTED: 2024-08-02 // CATEGORY: CARD GAMES //
-                    </div>
-
-                    <div class="post-image">
-                        <img src="images/posts/classic_yugioh.png">
-                    </div>
-
-                    <div class="post-content">
-                        <p>
-                            コナミが再販したクラシックな遊戯王カードセットを買いました。
-                        </p>
-                    </div>
-                </article>
-            </td>
-        </tr>
-    </table>
-
+                    <article class="blog-post" id="classic-yugioh">
+                        <header class="post-header">
+                            <h2 class="post-title"><a href="#classic-yugioh">クラシック遊戯王カード</a></h2>
+                            <div class="post-meta">
+                                <span class="post-date">2024-08-02</span>
+                                <span class="post-cat" data-cat="CARD GAMES">CARD GAMES</span>
+                            </div>
+                        </header>
+                        <div class="post-body">
+                            <div class="post-image">
+                                <img src="/images/posts/classic_yugioh.png" alt="クラシックな遊戯王カードセット" loading="lazy">
+                            </div>
+                            <div class="post-content">
+                                <p>コナミが再販したクラシックな遊戯王カードセットを買いました。</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </main>
+        </div>
+    </div>
 </body>
 
 </html>

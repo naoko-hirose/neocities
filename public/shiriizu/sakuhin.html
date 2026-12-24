@@ -4,75 +4,163 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>なおこ</title>
+    <title>シリーズ詳細 | なおこ</title>
     <link rel="stylesheet" type="text/css" href="/style/style.css">
     <link rel="stylesheet" type="text/css" href="/style/profile.css">
+    <link rel="stylesheet" type="text/css" href="/style/post.css">
     <link rel="stylesheet" type="text/css" href="/style/game.css">
     <link rel="icon" type="image/x-icon" href="/images/favicon.png">
-    <script src="/profile.js"></script>
+    <script src="/profile.js" defer></script>
+</head>
+
+<body data-page="shiriizu">
+    <div class="portable-shell">
+        <div class="deck-body">
+            <aside class="device-sidebar" id="sidebar">
+                <div class="vertical-header">シリーズ</div>
+            </aside>
+
+            <main class="lcd-screen">
+                <div class="page-title">
+                    <div class="page-title-main">
+                        <h1 id="series-heading">シリーズ</h1>
+                        <span class="page-desc" id="series-sub">シリーズ作品の進行状況。</span>
+                    </div>
+                    <a href="/shiriizu/" class="retro-btn retro-btn-soft">◀ 一覧へ戻る</a>
+                </div>
+
+                <div id="series-summary"></div>
+
+                <template id="sakuhin-entry-template">
+                    <article class="game-entry">
+                        <div class="game-cover">
+                            <img src="" alt="" class="game-img" loading="lazy">
+                        </div>
+                        <div class="game-details">
+                            <div class="game-title-row">
+                                <h3 class="game-title"></h3>
+                                <span class="meta-pill status-pill"></span>
+                            </div>
+                            <div class="game-meta"></div>
+                            <p class="game-comment"></p>
+                        </div>
+                    </article>
+                </template>
+
+                <div id="list" class="media-list"></div>
+            </main>
+        </div>
+    </div>
+
     <script>
-        fetch("./data.json")
-            .then(response => response.json())
-            .then(data => {
-                const list = document.getElementById("list");
-                const template = document.getElementById("game-entry-template");
-                
+        (function () {
+            const loadJson = window.naokoFetchJson
+                ? window.naokoFetchJson('/shiriizu/data.json')
+                : fetch('./data.json').then(response => response.json());
+
+            loadJson.then(data => {
+                const list = document.getElementById('list');
+                const summaryEl = document.getElementById('series-summary');
+                const template = document.getElementById('sakuhin-entry-template');
+                if (!list || !summaryEl || !template) return;
+
+                list.innerHTML = '';
                 const params = new URLSearchParams(window.location.search);
+                const id = parseInt(params.get('id'), 10);
+                const series = Number.isInteger(id) ? data.achievements[id] : null;
 
-                console.log(params);
-                
-                console.log(params.get('id'));
+                if (!series) {
+                    list.innerHTML = '<div class="empty-slot">指定されたシリーズが見つかりませんでした。</div>';
+                    return;
+                }
 
-                data.achievements[parseInt(params.get('id'))].data.forEach(e => {
+                document.title = `${series.title} | なおこ`;
+                document.getElementById('series-heading').textContent = series.title;
+                document.getElementById('series-sub').textContent = series.description;
+
+                const doneCount = series.data.filter(item => item.completed === true).length;
+                const totalCount = series.data.length;
+                const pct = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
+
+                summaryEl.innerHTML = `
+                    <div class="series-summary">
+                        <div class="game-cover">
+                            <img src="${series.cover}" alt="${series.title}">
+                        </div>
+                        <div class="series-summary-body">
+                            <h2 class="series-summary-title">${series.title}</h2>
+                            <p class="series-summary-desc">${series.description}</p>
+                            <div class="progress-wrap">
+                                <div class="game-progress">
+                                    <div class="game-progress-fill" style="width: ${pct}%;"></div>
+                                </div>
+                                <div class="progress-meta">
+                                    <span>CLEAR RATE: ${pct}%</span>
+                                    <span>${doneCount} / ${totalCount} CLEARED</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                const summaryImg = summaryEl.querySelector('img');
+                if (summaryImg) {
+                    summaryImg.addEventListener('error', () => {
+                        summaryImg.parentElement.classList.add('is-missing');
+                    });
+                }
+
+                series.data.forEach(e => {
                     const clone = template.content.cloneNode(true);
-                    clone.querySelector(".game-img").src = e.cover;
-                    clone.querySelector(".game-img").style.filter = e.completed ? "none" : "grayscale(100%)";
-                    clone.querySelector(".game-link").textContent = e.title;
-                    clone.querySelector(".game-tag").textContent = e.tags.map(tag => `// ${tag}`).join(' ');
-                    clone.querySelector(".game-comment").textContent = e.comment;
+                    const entryEl = clone.querySelector('.game-entry');
+                    const coverBox = clone.querySelector('.game-cover');
+                    const img = clone.querySelector('.game-img');
+                    if (!e.cover) {
+                        coverBox.classList.add('is-missing');
+                    } else {
+                        img.src = e.cover;
+                        img.alt = e.title;
+                        img.style.filter = e.completed ? 'none' : 'grayscale(100%) opacity(0.65)';
+                        img.addEventListener('error', () => coverBox.classList.add('is-missing'));
+                    }
+
+                    if (!e.completed) {
+                        entryEl.classList.add('is-locked');
+                    }
+
+                    clone.querySelector('.game-title').textContent = e.title;
+
+                    const statusPill = clone.querySelector('.status-pill');
+                    if (e.completed) {
+                        statusPill.textContent = 'CLEAR ★';
+                        statusPill.classList.add('is-clear');
+                    } else {
+                        statusPill.textContent = 'UNPLAYED';
+                        statusPill.classList.add('is-locked');
+                    }
+
+                    const metaEl = clone.querySelector('.game-meta');
+                    (e.tags || []).forEach(tag => {
+                        const span = document.createElement('span');
+                        span.className = 'meta-pill is-date';
+                        span.textContent = tag;
+                        metaEl.appendChild(span);
+                    });
+
+                    const commentEl = clone.querySelector('.game-comment');
+                    const trimmed = (e.comment || '').trim();
+                    if (!trimmed || trimmed === '---') {
+                        commentEl.textContent = '// NO COMMENT';
+                        commentEl.classList.add('is-empty');
+                    } else {
+                        commentEl.textContent = trimmed;
+                    }
+
                     list.appendChild(clone);
                 });
             });
+        })();
     </script>
-</head>
-
-<body>
-
-    <table class="main-layout-table">
-        <tr>
-            <td class="sidebar" id="sidebar">
-                <div class="vertical-header">
-                    シリーズ
-                </div>
-            </td>
-
-            <td class="main-content">
-
-                <div class="page-title">
-                    <h1>シリーズ</h1>
-                    <span>シリーズの済みです。<a href="/shiriizu" class="game-link">戻る</a></span>
-                </div>
-
-                <template id="game-entry-template">
-                    <div class="game-entry">
-                        <div class="game-cover">
-                            <img src="" class="game-img">
-                        </div>
-                        <div class="game-details">
-                            <h3 class="game-title"><a href="#" class="game-link"></a></h3>
-                            <div class="game-meta">
-                                <span class="game-tag">// PLATFORM: 3DS</span>
-                            </div>
-                            <p class="game-comment"></p>
-                        </div>
-                    </div>
-                </template>
-
-                <div id="list"></div>
-            </td>
-        </tr>
-    </table>
-
 </body>
 
 </html>

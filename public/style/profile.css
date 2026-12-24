@@ -1,58 +1,316 @@
-.profile-box {
-    border: 1px dotted var(--pastel-purple);
-    padding: 10px;
-    margin-bottom: 15px;
-    font-size: 12px;
+/* ============================================================
+   SIDEBAR — TRAINER CARD / PROFILE CARTRIDGE
+   ============================================================ */
+
+.device-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
 }
 
-.profile-title {
-    font-weight: bold;
-    text-align: center;
+@media (min-width: 861px) {
+    .device-sidebar {
+        position: sticky;
+        top: 18px;
+    }
+}
+
+.cartridge-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f6faff 100%);
+    border: 1.5px solid var(--shell-border-soft);
+    border-radius: var(--radius-screen);
+    box-shadow: var(--shadow-card), inset 0 1px 0 #ffffff;
+    overflow: hidden;
+}
+
+.cartridge-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 12px;
+    background: linear-gradient(180deg, #eef6ff 0%, #e1eeff 100%);
+    border-bottom: 1px solid #cde0fa;
+    font-family: var(--font-pixel);
+    font-size: 11px;
+    color: var(--indigo-primary);
+    letter-spacing: 0.06em;
+}
+
+.cartridge-header-dots {
+    display: inline-flex;
+    gap: 4px;
+}
+
+.cartridge-header-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #b6cef5;
+}
+
+.cartridge-header-dots span:first-child {
+    background: var(--sakura-pink);
+}
+
+.cartridge-header-dots span:nth-child(2) {
+    background: var(--star-yellow);
+}
+
+.cartridge-header-dots span:nth-child(3) {
+    background: var(--mint-aqua);
+}
+
+.cartridge-body {
+    padding: 14px;
+}
+
+/* Signature Vertical Japanese Title + Avatar Split */
+.profile-hero {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+    align-items: stretch;
+    margin-bottom: 12px;
+}
+
+.vertical-spine {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 4px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #e7f3ff 0%, #efeaff 55%, #ffeef7 100%);
+    border: 1.5px solid #c5daf8;
+    box-shadow: inset 0 1px 0 #ffffff;
+}
+
+.vertical-header {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-family: var(--font-ui);
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--indigo-primary);
+    letter-spacing: 5px;
+    margin: 0;
+    text-shadow: 1px 1px 0 #ffffff;
+    user-select: none;
+    line-height: 1;
+}
+
+.avatar-frame {
+    position: relative;
+    border-radius: 12px;
+    padding: 5px;
+    background: linear-gradient(145deg, #7be8ff 0%, #8392ff 60%, #ff99c8 100%);
+    box-shadow: 0 3px 10px rgba(78, 89, 232, 0.16);
 }
 
 .profile-pic {
-    width: 200px;
-    height: 200px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
     display: block;
-    margin: 0 auto 10px auto;
-    border: 2px solid var(--bubblegum-pink);
-    padding: 2px;
-    background: var(--white);
+    border-radius: 8px;
+    background: #ffffff;
     object-fit: cover;
-    image-rendering: pixelated;
+}
+
+.avatar-status {
+    position: absolute;
+    bottom: 9px;
+    right: 9px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+    background: rgba(37, 43, 92, 0.86);
+    color: #ffffff;
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    backdrop-filter: blur(4px);
+}
+
+.avatar-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--mint-led);
+    box-shadow: 0 0 6px var(--mint-led);
+}
+
+.profile-identity {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-bottom: 0;
 }
 
 .profile-name {
-    font-weight: bold;
-    text-align: center;
-    margin-bottom: 5px;
-    color: var(--neon-magenta);
+    margin: 0 0 4px;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--indigo-deep);
+}
+
+.profile-title-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, #edf2ff 0%, #ffe8f3 100%);
+    border: 1px solid #d4d9ff;
+    color: var(--indigo-primary);
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .profile-bio {
-    text-align: left;
-    margin-bottom: 10px;
+    margin: 0;
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: #f2f8ff;
+    border: 1px dashed #bdd4f7;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--indigo-deep);
 }
 
-.profile-links {
+/* Spec Rows (-- 自己紹介 --) */
+.spec-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 12.5px;
+}
+
+.spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px dotted #c9dcf9;
+}
+
+.spec-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.spec-key {
+    font-family: var(--font-pixel);
+    font-size: 11.5px;
+    color: var(--indigo-muted);
+    white-space: nowrap;
+}
+
+.spec-val {
+    font-weight: 700;
+    color: var(--indigo-deep);
+    text-align: right;
+}
+
+/* Clear Counter Grid (-- 完了した作品数 --) */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.stat-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 6px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #ffffff 0%, #eef6ff 100%);
+    border: 1.5px solid #c6dcf9;
+    box-shadow: 0 2px 0 rgba(78, 89, 232, 0.12);
     text-align: center;
+    transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
 }
-.profile-links a {
-    color: var(--neon-magenta);
-    text-decoration: underline;
-    margin: 0 5px;
+
+.stat-tile:hover {
+    transform: translateY(-2px);
+    border-color: var(--indigo-bright);
+    background: linear-gradient(180deg, #ffffff 0%, #e4f0ff 100%);
 }
-.profile-links a:hover {
+
+.stat-num {
+    font-family: var(--font-pixel);
+    font-size: 20px;
+    line-height: 1.1;
+    color: var(--indigo-primary);
+    margin-bottom: 3px;
+}
+
+.stat-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--indigo-muted);
+}
+
+/* Quick Links Footer inside Profile Card (Mobile Friendly) */
+.profile-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dotted #c9dcf9;
+}
+
+.profile-quick-links a {
+    font-family: var(--font-pixel);
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #eef5ff;
+    border: 1px solid #cadcf9;
+    color: var(--indigo-primary);
+}
+
+.profile-quick-links a:hover {
     background: var(--star-yellow);
-    color: var(--deep-indigo); 
+    border-color: #e6c93e;
+    color: var(--indigo-deep);
 }
 
-hr.dotted-hr {
-    border: none;
-    border-top: 1px dotted var(--pastel-purple);
-    margin: 15px 0;
+@media (max-width: 860px) {
+    .device-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .device-sidebar .cartridge-profile {
+        grid-column: 1 / -1;
+    }
+
+    .profile-hero {
+        grid-template-columns: 38px 104px minmax(0, 1fr);
+        align-items: center;
+    }
+
+    .profile-identity {
+        grid-column: auto;
+        text-align: left;
+        margin-bottom: 0;
+    }
 }
 
-marquee {
-    color: var(--peachy-glow);
+@media (max-width: 560px) {
+    .device-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-hero {
+        grid-template-columns: 36px 92px minmax(0, 1fr);
+    }
 }

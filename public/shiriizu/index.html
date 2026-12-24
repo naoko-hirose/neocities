@@ -4,78 +4,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>なおこ</title>
+    <title>シリーズ | なおこ</title>
     <link rel="stylesheet" type="text/css" href="/style/style.css">
     <link rel="stylesheet" type="text/css" href="/style/profile.css">
+    <link rel="stylesheet" type="text/css" href="/style/post.css">
     <link rel="stylesheet" type="text/css" href="/style/game.css">
     <link rel="icon" type="image/x-icon" href="/images/favicon.png">
-    <script src="/profile.js"></script>
+    <script src="/profile.js" defer></script>
+</head>
+
+<body data-page="shiriizu">
+    <div class="portable-shell">
+        <div class="deck-body">
+            <aside class="device-sidebar" id="sidebar">
+                <div class="vertical-header">シリーズ</div>
+            </aside>
+
+            <main class="lcd-screen">
+                <div class="page-title">
+                    <div class="page-title-main">
+                        <h1>シリーズ</h1>
+                        <span class="page-desc">シリーズ作品の制覇トラッカー。カードをクリックして詳細を見る。</span>
+                    </div>
+                    <span class="page-title-badge" id="series-total-badge">QUESTS // --</span>
+                </div>
+
+                <template id="series-entry-template">
+                    <article class="game-entry">
+                        <a href="#" class="game-entry-link">
+                            <div class="game-cover">
+                                <img src="" alt="" class="game-img" loading="lazy">
+                            </div>
+                            <div class="game-details">
+                                <div class="game-title-row">
+                                    <h3 class="game-title"></h3>
+                                    <span class="meta-pill series-pct"></span>
+                                </div>
+                                <div class="game-meta">
+                                    <span class="meta-pill game-description"></span>
+                                    <span class="meta-pill is-date game-date"></span>
+                                </div>
+                                <div class="progress-wrap">
+                                    <div class="game-progress">
+                                        <div class="game-progress-fill" style="width: 0%;"></div>
+                                    </div>
+                                    <div class="progress-meta">
+                                        <span>PROGRESS</span>
+                                        <span class="game-progress-text">0 / 0</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </article>
+                </template>
+
+                <div id="list" class="media-list"></div>
+            </main>
+        </div>
+    </div>
+
     <script>
-        fetch("./data.json")
-            .then(response => response.json())
-            .then(data => {
-                const list = document.getElementById("list");
-                const template = document.getElementById("game-entry-template");
+        (function () {
+            const loadJson = window.naokoFetchJson
+                ? window.naokoFetchJson('/shiriizu/data.json')
+                : fetch('./data.json').then(response => response.json());
+
+            loadJson.then(data => {
+                const list = document.getElementById('list');
+                const template = document.getElementById('series-entry-template');
+                if (!list || !template) return;
+
+                list.innerHTML = '';
+
+                document.getElementById('series-total-badge').textContent =
+                    `QUESTS // ${data.achievements.length}`;
 
                 data.achievements.forEach((e, i) => {
-                    const progress = e.data.filter(e => e.completed === true).length;
+                    const progress = e.data.filter(item => item.completed === true).length;
                     const total = e.data.length;
+                    const pct = total > 0 ? Math.round((progress / total) * 100) : 0;
 
                     const clone = template.content.cloneNode(true);
-                    clone.querySelector(".game-img").src = e.cover;
-                    clone.querySelector(".game-link").textContent = e.title;
-                    clone.querySelector(".game-link").href = `/shiriizu/sakuhin.html?id=${i}`;
-                    clone.querySelector(".game-description").textContent = `// ${e.description}`;
-                    clone.querySelector(".game-date").textContent = `// DATE: ${e.date}`;
-                    clone.querySelector(".game-progress-text").textContent = `${progress}/${total}`;
-                    clone.querySelector(".game-progress-fill").style.width = (progress/total*100) + '%';
+                    const coverBox = clone.querySelector('.game-cover');
+                    const img = clone.querySelector('.game-img');
+                    if (!e.cover) {
+                        coverBox.classList.add('is-missing');
+                    } else {
+                        img.src = e.cover;
+                        img.alt = e.title;
+                        img.addEventListener('error', () => coverBox.classList.add('is-missing'));
+                    }
+
+                    clone.querySelector('.game-entry-link').href = `/shiriizu/sakuhin.html?id=${i}`;
+                    clone.querySelector('.game-title').textContent = e.title;
+
+                    const pctEl = clone.querySelector('.series-pct');
+                    pctEl.textContent = `${pct}%`;
+                    if (pct === 100) pctEl.classList.add('is-clear');
+
+                    clone.querySelector('.game-description').textContent = e.description;
+                    clone.querySelector('.game-date').textContent = `DATE: ${e.date}`;
+                    clone.querySelector('.game-progress-text').textContent = `${progress} / ${total}`;
+                    clone.querySelector('.game-progress-fill').style.width = `${pct}%`;
                     list.appendChild(clone);
                 });
             });
+        })();
     </script>
-</head>
-
-<body>
-
-    <table class="main-layout-table">
-        <tr>
-            <td class="sidebar" id="sidebar">
-                <div class="vertical-header">
-                    シリーズ
-                </div>
-            </td>
-
-            <td class="main-content">
-
-                <div class="page-title">
-                    <h1>シリーズ</h1>
-                    <span>シリーズの済みです。</span>
-                </div>
-
-                <template id="game-entry-template">
-                    <div class="game-entry">
-                        <div class="game-cover">
-                            <img src="" class="game-img">
-                        </div>
-                        <div class="game-details">
-                            <h3 class="game-title"><a href="#" class="game-link"></a></h3>
-                            <div class="game-meta">
-                                <span class="game-description">// PLATFORM: 3DS</span>
-                                <span class="game-date">// DATE: --/--/--</span>
-                            </div>
-                            <div class="game-progress">
-                                <div class="game-progress-fill" style="width: 70%;"></div>
-                            </div>
-                            <span class="game-progress-text">70%</span>
-                        </div>
-                    </div>
-                </template>
-
-                <div id="list"></div>
-            </td>
-        </tr>
-    </table>
-
 </body>
 
 </html>

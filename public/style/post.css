@@ -1,73 +1,205 @@
-/* Main Post Container */
+/* ============================================================
+   DIARY POSTS — KEITAI PHOTO MAIL / PORTABLE MEMORY LOGS
+   ============================================================ */
+
+.diary-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
 .blog-post {
-    background-color: var(--white);
-    border: 1px dotted var(--pastel-purple);
-    padding: 20px;
-    margin-bottom: 25px;
-    transition: background-color 0.2s ease-in-out;
+    background: var(--card-bg);
+    border: 1.5px solid #c9defa;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
+
 .blog-post:hover {
-    background-color: var(--hover-bg); 
+    transform: translateY(-2px);
+    border-color: #96b8f5;
+    box-shadow: 0 8px 20px rgba(41, 48, 107, 0.1);
 }
 
-/* Post Title */
+.post-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 11px 16px;
+    background: linear-gradient(180deg, #f5faff 0%, #ebf4ff 100%);
+    border-bottom: 1px solid #d4e4fb;
+}
+
 .post-title {
-    font-size: 22px;
-    margin: 0 0 5px 0;
-    font-weight: normal;
+    margin: 0;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.35;
+    color: var(--indigo-deep);
 }
+
 .post-title a {
-    color: var(--deep-indigo);
-    text-decoration: none;
+    color: inherit;
 }
+
 .post-title a:hover {
-    color: var(--neon-magenta);
-    text-decoration: underline;
+    color: var(--indigo-primary);
 }
 
-/* Post Metadata (Date, Category, etc.) */
 .post-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-family: var(--font-pixel);
     font-size: 11px;
-    margin-bottom: 20px;
-    color: var(--pastel-purple);
-    text-transform: uppercase;
-    letter-spacing: 1px;
 }
 
-/* Featured Image (for the "with image" variation) */
-.post-image {
-    margin-bottom: 20px;
+.post-date {
+    color: var(--indigo-muted);
+    letter-spacing: 0.04em;
 }
+
+.post-cat {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    background: #e6ecff;
+    border: 1px solid #c3cffd;
+    color: var(--indigo-primary);
+    letter-spacing: 0.05em;
+}
+
+.post-cat[data-cat="KEITAI"] {
+    background: var(--sakura-soft);
+    border-color: #ffb7d9;
+    color: #b8296c;
+}
+
+.post-cat[data-cat="CARD GAMES"] {
+    background: #e3fbf7;
+    border-color: #9dece0;
+    color: #0f766e;
+}
+
+.post-body {
+    padding: 16px;
+}
+
+.post-image {
+    margin-bottom: 14px;
+    padding: 6px;
+    border-radius: 11px;
+    background: linear-gradient(180deg, #f3f8ff 0%, #e7f1ff 100%);
+    border: 1px solid #cfe0f9;
+    overflow: hidden;
+}
+
 .post-image img {
     width: 100%;
-    height: auto;
+    max-height: 480px;
+    object-fit: contain;
+    background: #131830;
+    border-radius: 7px;
     display: block;
-    border: 1px solid var(--pastel-purple);
+    transition: transform 0.25s ease;
 }
 
-/* Main Content Area */
+.blog-post:hover .post-image img {
+    transform: scale(1.01);
+}
+
+/* Multi-photo Bento Gallery */
+.post-gallery {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding: 6px;
+    border-radius: 11px;
+    background: linear-gradient(180deg, #f3f8ff 0%, #e7f1ff 100%);
+    border: 1px solid #cfe0f9;
+}
+
+.post-gallery-item {
+    display: block;
+    overflow: hidden;
+    border-radius: 7px;
+    background: #131830;
+    line-height: 0;
+}
+
+.post-gallery-item.is-tall {
+    grid-column: 2;
+    grid-row: 1 / 3;
+}
+
+.post-gallery.is-top-wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.post-gallery.is-top-wide .post-gallery-item.is-wide {
+    grid-column: 1 / -1;
+}
+
+.post-gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease, filter 0.2s ease;
+}
+
+.post-gallery-item:hover img {
+    transform: scale(1.02);
+    filter: brightness(1.04);
+}
+
 .post-content {
     font-size: 14px;
-    line-height: 1.7;
-    color: var(--deep-indigo);
+    line-height: 1.75;
+    color: var(--indigo-deep);
 }
+
 .post-content p {
-    margin: 0 0 1em 0;
+    margin: 0 0 0.85em 0;
 }
+
 .post-content p:last-child {
     margin-bottom: 0;
 }
 
-/* "Read More" Link */
-.read-more {
-    display: inline-block;
-    margin-top: 15px;
-    font-size: 12px;
-    color: var(--pastel-purple);
-    text-decoration: none;
-    font-weight: bold;
-}
-.read-more:hover {
-    color: var(--neon-magenta);
-    text-decoration: underline;
+@media (max-width: 600px) {
+    .post-header {
+        padding: 10px 13px;
+    }
+
+    .post-title {
+        font-size: 15.5px;
+    }
+
+    .post-body {
+        padding: 13px;
+    }
+
+    .post-image,
+    .post-gallery {
+        padding: 4px;
+    }
+
+    .post-gallery,
+    .post-gallery.is-top-wide {
+        grid-template-columns: 1fr;
+    }
+
+    .post-gallery-item.is-tall {
+        grid-column: auto;
+        grid-row: auto;
+        max-height: 460px;
+    }
 }

@@ -4,90 +4,155 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>なおこ</title>
+    <title>テレビ | なおこ</title>
     <link rel="stylesheet" type="text/css" href="/style/style.css">
     <link rel="stylesheet" type="text/css" href="/style/profile.css">
+    <link rel="stylesheet" type="text/css" href="/style/post.css">
     <link rel="stylesheet" type="text/css" href="/style/game.css">
     <link rel="icon" type="image/x-icon" href="/images/favicon.png">
-    <script src="/profile.js"></script>
-    <script>
-        fetch("./data.json")
-            .then(response => response.json())
-            .then(data => {
-                const watchingList = document.getElementById("watching-list");
-                const completedList = document.getElementById("completed-list");
-                const template = document.getElementById("game-entry-template");
-
-                console.log(data);  
-                document.querySelector('#watching').innerHTML += ": " + data.watching.length;
-                document.querySelector('#completed').innerHTML += ": " + data.completed.length;
-
-                data.watching.forEach(e => {
-                    const clone = template.content.cloneNode(true);
-                    clone.querySelector(".game-img").src = e.cover;
-                    clone.querySelector(".game-link").textContent = e.title;
-                    clone.querySelector(".game-meta").textContent = `// EPISODES: ${e.current}/${e.total == -1 ? "-" : e.total}`;
-                    clone.querySelector(".game-comment").textContent = e.comment;
-                    watchingList.appendChild(clone);
-                });
-
-                data.completed.forEach(e => {
-                    const clone = template.content.cloneNode(true);
-                    clone.querySelector(".game-img").src = e.cover;
-                    clone.querySelector(".game-link").textContent = e.title;
-                    let meta = "";
-                    meta += `// EPISODES: ${e.current}/${e.total == -1 ? "-" : e.total}`;
-                    if (e.date) meta += ` // DATE: ${e.date}`
-                    clone.querySelector(".game-meta").textContent = meta;
-                    clone.querySelector(".game-comment").textContent = e.comment;
-                    completedList.appendChild(clone);
-                });
-            });
-    </script>
+    <script src="/profile.js" defer></script>
 </head>
 
-<body>
+<body data-page="terebi">
+    <div class="portable-shell">
+        <div class="deck-body">
+            <aside class="device-sidebar" id="sidebar">
+                <div class="vertical-header">テレビ</div>
+            </aside>
 
-    <table class="main-layout-table">
-        <tr>
-            <td class="sidebar" id="sidebar">
-                <div class="vertical-header">
-                    テレビ
-                </div>
-            </td>
-
-            <td class="main-content">
-
+            <main class="lcd-screen">
                 <div class="page-title">
-                    <h1>テレビ</h1>
-                    <span>視聴済みと視聴中のリスト。</span>
+                    <div class="page-title-main">
+                        <h1>テレビ</h1>
+                        <span class="page-desc">視聴済みと視聴中のリスト。</span>
+                    </div>
+                    <span class="page-title-badge" id="tv-total-badge">1SEG // --</span>
                 </div>
 
-                <template id="game-entry-template">
-                    <div class="game-entry">
+                <template id="tv-entry-template">
+                    <article class="game-entry">
                         <div class="game-cover">
-                            <img src="" class="game-img">
+                            <img src="" alt="" class="game-img" loading="lazy">
                         </div>
                         <div class="game-details">
-                            <h3 class="game-title"><a href="#" class="game-link"></a></h3>
+                            <h3 class="game-title"></h3>
                             <div class="game-meta">
+                                <span class="meta-pill tv-episodes"></span>
+                                <span class="meta-pill is-date tv-date" style="display:none;"></span>
+                            </div>
+                            <div class="progress-wrap">
+                                <div class="game-progress">
+                                    <div class="game-progress-fill" style="width: 0%;"></div>
+                                </div>
                             </div>
                             <p class="game-comment"></p>
                         </div>
-                    </div>
+                    </article>
                 </template>
 
-                <p class="end-of-list" id="watching">// 視聴中</p>
+                <section>
+                    <div class="section-bar is-active-status">
+                        <span class="section-bar-label">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span>WATCHING // 視聴中</span>
+                        </span>
+                        <span class="section-count-pill" id="watching-count">0</span>
+                    </div>
+                    <div id="watching-list" class="media-list"></div>
+                </section>
 
-                <div id="watching-list"></div>
+                <section>
+                    <div class="section-bar">
+                        <span class="section-bar-label">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span>COMPLETED // 視聴済み</span>
+                        </span>
+                        <span class="section-count-pill" id="completed-count">0</span>
+                    </div>
+                    <div id="completed-list" class="media-list"></div>
+                </section>
+            </main>
+        </div>
+    </div>
 
-                <p class="end-of-list" id="completed">// 視聴済み</p>
+    <script>
+        (function () {
+            const loadJson = window.naokoFetchJson
+                ? window.naokoFetchJson('/terebi/data.json')
+                : fetch('./data.json').then(response => response.json());
 
-                <div id="completed-list"></div>
-            </td>
-        </tr>
-    </table>
+            loadJson.then(data => {
+                const watchingList = document.getElementById('watching-list');
+                const completedList = document.getElementById('completed-list');
+                const template = document.getElementById('tv-entry-template');
+                if (!watchingList || !completedList || !template) return;
 
+                watchingList.innerHTML = '';
+                completedList.innerHTML = '';
+
+                document.getElementById('watching-count').textContent = data.watching.length;
+                document.getElementById('completed-count').textContent = data.completed.length;
+                document.getElementById('tv-total-badge').textContent =
+                    `WATCHING ${data.watching.length} / DONE ${data.completed.length}`;
+
+                function renderEntry(e, isDone) {
+                    const clone = template.content.cloneNode(true);
+                    const coverBox = clone.querySelector('.game-cover');
+                    const img = clone.querySelector('.game-img');
+                    if (!e.cover) {
+                        coverBox.classList.add('is-missing');
+                    } else {
+                        img.src = e.cover;
+                        img.alt = e.title;
+                        img.addEventListener('error', () => coverBox.classList.add('is-missing'));
+                    }
+
+                    clone.querySelector('.game-title').textContent = e.title;
+
+                    const totalLabel = e.total === -1 ? '-' : e.total;
+                    const epBadge = clone.querySelector('.tv-episodes');
+                    epBadge.textContent = `EPISODES: ${e.current} / ${totalLabel}`;
+                    if (isDone) epBadge.classList.add('is-clear');
+
+                    if (e.date) {
+                        const dateEl = clone.querySelector('.tv-date');
+                        dateEl.textContent = `DATE: ${e.date}`;
+                        dateEl.style.display = '';
+                    }
+
+                    const fill = clone.querySelector('.game-progress-fill');
+                    if (e.total > 0) {
+                        const pct = Math.min(100, Math.round((e.current / e.total) * 100));
+                        fill.style.width = `${pct}%`;
+                    } else {
+                        clone.querySelector('.progress-wrap').style.display = 'none';
+                    }
+
+                    const commentEl = clone.querySelector('.game-comment');
+                    const trimmed = (e.comment || '').trim();
+                    if (!trimmed || trimmed === '---') {
+                        commentEl.textContent = '// NO COMMENT';
+                        commentEl.classList.add('is-empty');
+                    } else {
+                        commentEl.textContent = trimmed;
+                    }
+                    return clone;
+                }
+
+                if (data.watching.length === 0) {
+                    watchingList.innerHTML = '<div class="empty-slot">視聴中の作品はありません</div>';
+                } else {
+                    data.watching.forEach(e => watchingList.appendChild(renderEntry(e, false)));
+                }
+
+                if (data.completed.length === 0) {
+                    completedList.innerHTML = '<div class="empty-slot">視聴済みの作品はまだありません</div>';
+                } else {
+                    data.completed.forEach(e => completedList.appendChild(renderEntry(e, true)));
+                }
+            });
+        })();
+    </script>
 </body>
 
 </html>

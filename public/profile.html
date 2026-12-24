@@ -1,45 +1,76 @@
-<div class="profile-box">
-    <img src="/images/pfp.png" alt="profile" class="profile-pic">
-    <p class="profile-name">なおこ -超高校級のゲーマー-</p>
-    <p class="profile-bio">
-        好きなジャンルはJRPGとノベルゲー。遊んだゲームのメモとか感想とか。
-    </p>
-    <hr class="dotted-hr">
-    <div class="profile-links">
-        <a href="/">[ 日記 ]</a>
-        <a href="/geemu/">[ ゲーム ]</a>
-        <a href="/terebi/">[ テレビ ]</a>
-        <a href="/hon/">[ 本 ]</a>
-        <br>
-        <a href="/shiriizu/">[ シリーズ ]</a>
-        <a href="https://vndb.org/u213155">[ vndb ]</a>
-        <a href="https://steamcommunity.com/id/naoko6124/">[ steam ]</a>
-        <br>
+<div class="cartridge-card cartridge-profile">
+    <div class="cartridge-header">
+        <span>TRAINER CARD // ID.06124</span>
+        <span class="cartridge-header-dots" aria-hidden="true">
+            <span></span><span></span><span></span>
+        </span>
+    </div>
+    <div class="cartridge-body">
+        <div class="profile-hero">
+            <div class="vertical-spine" id="vertical-spine"></div>
+            <div class="avatar-frame">
+                <img src="/images/pfp.png" alt="なおこ" class="profile-pic">
+                <span class="avatar-status">ONLINE</span>
+            </div>
+            <div class="profile-identity">
+                <p class="profile-name">なおこ</p>
+                <span class="profile-title-badge">超高校級のゲーマー</span>
+            </div>
+        </div>
+        <p class="profile-bio">
+            好きなジャンルはJRPGとノベルゲー。遊んだゲームのメモとか感想とか。
+        </p>
+        <div class="profile-quick-links">
+            <a href="https://vndb.org/u213155" target="_blank" rel="noopener noreferrer">vndb ↗</a>
+            <a href="https://steamcommunity.com/id/naoko6124/" target="_blank" rel="noopener noreferrer">steam ↗</a>
+        </div>
     </div>
 </div>
 
-<div class="profile-box">
-    <p class="profile-title">-- 自己紹介 --</p>
-    <p>性別： 男</p>
-    <p>年齢： 22歳</p>
-    <p>学歴： プログラミング／ゲーム開発</p>
-    <p>職業： ゲーム開発者</p>
+<div class="cartridge-card">
+    <div class="cartridge-header">
+        <span>自己紹介 // SYSTEM INFO</span>
+    </div>
+    <div class="cartridge-body">
+        <ul class="spec-list">
+            <li class="spec-row">
+                <span class="spec-key">性別</span>
+                <span class="spec-val">男の娘</span>
+            </li>
+            <li class="spec-row">
+                <span class="spec-key">年齢</span>
+                <span class="spec-val">23歳</span>
+            </li>
+            <li class="spec-row">
+                <span class="spec-key">学歴</span>
+                <span class="spec-val">プログラミング／ゲーム開発</span>
+            </li>
+            <li class="spec-row">
+                <span class="spec-key">職業</span>
+                <span class="spec-val">ゲーム開発者</span>
+            </li>
+        </ul>
+    </div>
 </div>
 
-<!-- <div class="profile-box">
-    <p class="profile-title">-- 好きな作品まとめ --</p>
-    <p>ゲーム： キングダム ハーツII</p>
-    <p>オンライン： ファイナルファンタジーXIV</p>
-    <p>ノベルゲーム： うみねこのなく頃に</p>
-    <p>キャラクター： ベアト</p>
-    <p>アニメ： 名探偵コナン</p>
-    <p>漫画： ベルセルク</p>
-    <marquee behavior="alternate" direction="left" scrollamount="5">作品は読む者を選ぶ</marquee>
-</div> -->
-
-<div class="profile-box">
-    <p class="profile-title">-- 完了した作品数 --</p>
-    <p id="game-count">ゲーム： </p>
-    <p id="tv-count">テレビ： </p>
-    <p id="book-count">本： </p>
+<div class="cartridge-card">
+    <div class="cartridge-header">
+        <span>完了した作品数 // SAVE DATA</span>
+    </div>
+    <div class="cartridge-body">
+        <div class="stat-grid">
+            <a class="stat-tile" href="/geemu/">
+                <span class="stat-num" id="game-count">--</span>
+                <span class="stat-label">ゲーム</span>
+            </a>
+            <a class="stat-tile" href="/terebi/">
+                <span class="stat-num" id="tv-count">--</span>
+                <span class="stat-label">テレビ</span>
+            </a>
+            <a class="stat-tile" href="/hon/">
+                <span class="stat-num" id="book-count">--</span>
+                <span class="stat-label">本</span>
+            </a>
+        </div>
+    </div>
 </div>

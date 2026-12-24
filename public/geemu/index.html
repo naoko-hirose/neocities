@@ -4,102 +4,241 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>なおこ</title>
+    <title>ゲーム | なおこ</title>
     <link rel="stylesheet" type="text/css" href="/style/style.css">
     <link rel="stylesheet" type="text/css" href="/style/profile.css">
+    <link rel="stylesheet" type="text/css" href="/style/post.css">
     <link rel="stylesheet" type="text/css" href="/style/game.css">
     <link rel="icon" type="image/x-icon" href="/images/favicon.png">
-    <script src="/profile.js"></script>
-    <script>
-        fetch("./data.json")
-            .then(response => response.json())
-            .then(data => {
-                const playingList = document.getElementById("playing-list");
-                const playedList = document.getElementById("played-list");
-                const template = document.getElementById("game-entry-template");
-
-                console.log(data);  
-                document.querySelector('#playing').innerHTML += ": " + data.playing.length;
-                document.querySelector('#played').innerHTML += ": " + data.played.length;
-
-                data.playing.forEach(e => {
-                    if (!e.cover) return;
-                    if (!e.title) return;
-                    if (!e.platform) return;
-                    if (!e.date) return;
-                    if (!e.comment) return;
-                    const clone = template.content.cloneNode(true);
-                    clone.querySelector(".game-img").src = e.cover;
-                    clone.querySelector(".game-link").innerHTML = e.title;
-                    clone.querySelector(".game-platform").innerHTML = `// PLATFORM: ${e.platform}`;
-                    clone.querySelector(".game-date").innerHTML = `// DATE: ${e.date}`;
-                    clone.querySelector(".game-comment").innerHTML = e.comment;
-                    playingList.appendChild(clone);
-                });
-
-                data.played.forEach(e => {
-                    if (!e.cover) return;
-                    if (!e.title) return;
-                    if (!e.platform) return;
-                    if (!e.date) return;
-                    if (!e.comment) return;
-                    const clone = template.content.cloneNode(true);
-                    clone.querySelector(".game-img").src = e.cover;
-                    clone.querySelector(".game-link").innerHTML = e.title;
-                    clone.querySelector(".game-platform").innerHTML = `// PLATFORM: ${e.platform}`;
-                    clone.querySelector(".game-date").innerHTML = `// DATE: ${e.date}`;
-                    clone.querySelector(".game-comment").innerHTML = e.comment;
-                    playedList.appendChild(clone);
-                });
-            });
-    </script>
+    <script src="/profile.js" defer></script>
 </head>
 
-<body>
+<body data-page="geemu">
+    <div class="portable-shell">
+        <div class="deck-body">
+            <aside class="device-sidebar" id="sidebar">
+                <div class="vertical-header">ゲーム</div>
+            </aside>
 
-    <table class="main-layout-table">
-        <tr>
-            <td class="sidebar" id="sidebar">
-                <div class="vertical-header">
-                    ゲーム
-                </div>
-            </td>
-
-            <td class="main-content">
-
+            <main class="lcd-screen">
                 <div class="page-title">
-                    <h1>ゲーム</h1>
-                    <span>プレイ済みとプレイ中ゲームのリスト。</span>
-                    <span>全部記録してない、覚えているものだけ。</span>
+                    <div class="page-title-main">
+                        <h1>ゲーム</h1>
+                        <span class="page-desc">プレイ済みとプレイ中ゲームのリスト。全部記録してない、覚えているものだけ。</span>
+                    </div>
+                    <span class="page-title-badge" id="game-total-badge">LIBRARY // --</span>
+                </div>
+
+                <div class="control-bar" aria-label="リスト絞り込み">
+                    <div class="filter-tabs" role="tablist">
+                        <button type="button" class="filter-pill is-active" data-status="all">すべて</button>
+                        <button type="button" class="filter-pill" data-status="playing">プレイ中</button>
+                        <button type="button" class="filter-pill" data-status="played">プレイ済み</button>
+                    </div>
+                    <div class="control-inputs">
+                        <select id="platform-filter" class="retro-select" aria-label="プラットフォーム絞り込み">
+                            <option value="">全ハード</option>
+                        </select>
+                        <input id="search-input" class="retro-input" type="search" placeholder="タイトル・感想で検索..." aria-label="ゲーム検索">
+                    </div>
                 </div>
 
                 <template id="game-entry-template">
-                    <div class="game-entry">
+                    <article class="game-entry">
                         <div class="game-cover">
-                            <img src="" class="game-img">
+                            <img src="" alt="" class="game-img" loading="lazy">
                         </div>
                         <div class="game-details">
-                            <h3 class="game-title"><a href="#" class="game-link"></a></h3>
+                            <h3 class="game-title"></h3>
                             <div class="game-meta">
-                                <span class="game-platform">// PLATFORM: 3DS</span>
-                                <span class="game-date">// DATE: --/--/--</span>
+                                <span class="meta-pill game-platform"></span>
+                                <span class="meta-pill is-date game-date"></span>
                             </div>
                             <p class="game-comment"></p>
                         </div>
-                    </div>
+                    </article>
                 </template>
 
-                <p class="end-of-list" id="playing">// プレイ中</p>
+                <section id="playing-section">
+                    <div class="section-bar is-active-status">
+                        <span class="section-bar-label">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span>NOW PLAYING // プレイ中</span>
+                        </span>
+                        <span class="section-count-pill" id="playing-count">0</span>
+                    </div>
+                    <div id="playing-list" class="media-list"></div>
+                </section>
 
-                <div id="playing-list"></div>
+                <section id="played-section">
+                    <div class="section-bar">
+                        <span class="section-bar-label">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span>CLEARED // プレイ済み</span>
+                        </span>
+                        <span class="section-count-pill" id="played-count">0</span>
+                    </div>
+                    <div id="played-list" class="media-list"></div>
+                </section>
+            </main>
+        </div>
+    </div>
 
-                <p class="end-of-list" id="played">// プレイ済み</p>
+    <script>
+        (function () {
+            const playingSection = document.getElementById('playing-section');
+            const playedSection = document.getElementById('played-section');
+            const playingList = document.getElementById('playing-list');
+            const playedList = document.getElementById('played-list');
+            const template = document.getElementById('game-entry-template');
+            const platformSelect = document.getElementById('platform-filter');
+            const searchInput = document.getElementById('search-input');
+            const filterBtns = document.querySelectorAll('.filter-pill');
 
-                <div id="played-list"></div>
-            </td>
-        </tr>
-    </table>
+            let allPlaying = [];
+            let allPlayed = [];
+            let totalPlayingCount = 0;
+            let totalPlayedCount = 0;
+            let currentStatus = 'all';
 
+            function isCompleteEntry(e) {
+                return Boolean(e && e.cover && e.title && e.platform && e.date && e.comment);
+            }
+
+            function stripTags(html) {
+                const tmp = document.createElement('div');
+                tmp.innerHTML = html;
+                return tmp.textContent || '';
+            }
+
+            function getPlatformClass(platform) {
+                const p = platform.toUpperCase();
+                if (p.includes('PS') || p === 'PSP' || p === 'VITA') return 'platform-ps';
+                if (p.includes('3DS') || p.includes('DS') || p.includes('SWITCH') || p.includes('FAMICOM') || p === 'GB' || p === 'GBC' || p.includes('GBA') || p.includes('WII')) return 'platform-nintendo';
+                if (p.includes('PC-88') || p.includes('PC-98') || p.includes('ENGINE')) return 'platform-retro';
+                return 'platform-pc';
+            }
+
+            function buildCard(e) {
+                const clone = template.content.cloneNode(true);
+                const coverBox = clone.querySelector('.game-cover');
+                const img = clone.querySelector('.game-img');
+                img.src = e.cover;
+                img.alt = stripTags(e.title);
+                img.addEventListener('error', () => coverBox.classList.add('is-missing'));
+
+                clone.querySelector('.game-title').innerHTML = e.title;
+
+                const platEl = clone.querySelector('.game-platform');
+                platEl.textContent = e.platform;
+                platEl.classList.add(getPlatformClass(e.platform));
+
+                clone.querySelector('.game-date').textContent = `DATE: ${e.date}`;
+
+                const commentEl = clone.querySelector('.game-comment');
+                const trimmed = (e.comment || '').trim();
+                if (!trimmed || trimmed === '---') {
+                    commentEl.textContent = '// NO COMMENT';
+                    commentEl.classList.add('is-empty');
+                } else {
+                    commentEl.textContent = trimmed;
+                }
+                return clone;
+            }
+
+            function matchesFilter(e, query, platform) {
+                if (platform && e.platform !== platform) return false;
+                if (!query) return true;
+                const hay = (stripTags(e.title) + ' ' + e.platform + ' ' + e.comment + ' ' + e.date).toLowerCase();
+                return hay.includes(query);
+            }
+
+            function render() {
+                const query = searchInput.value.trim().toLowerCase();
+                const platform = platformSelect.value;
+                const filtering = Boolean(query || platform);
+
+                const showPlaying = currentStatus === 'all' || currentStatus === 'playing';
+                const showPlayed = currentStatus === 'all' || currentStatus === 'played';
+
+                playingSection.style.display = showPlaying ? '' : 'none';
+                playedSection.style.display = showPlayed ? '' : 'none';
+
+                playingList.innerHTML = '';
+                playedList.innerHTML = '';
+
+                const filteredPlaying = allPlaying.filter(e => matchesFilter(e, query, platform));
+                const filteredPlayed = allPlayed.filter(e => matchesFilter(e, query, platform));
+
+                document.getElementById('playing-count').textContent = filtering
+                    ? `${filteredPlaying.length} / ${totalPlayingCount}`
+                    : `${totalPlayingCount}`;
+                document.getElementById('played-count').textContent = filtering
+                    ? `${filteredPlayed.length} / ${totalPlayedCount}`
+                    : `${totalPlayedCount}`;
+
+                if (showPlaying) {
+                    if (filteredPlaying.length === 0) {
+                        playingList.innerHTML = '<div class="empty-slot">条件に一致するプレイ中のゲームはありません</div>';
+                    } else {
+                        const frag = document.createDocumentFragment();
+                        filteredPlaying.forEach(e => frag.appendChild(buildCard(e)));
+                        playingList.appendChild(frag);
+                    }
+                }
+
+                if (showPlayed) {
+                    if (filteredPlayed.length === 0) {
+                        playedList.innerHTML = '<div class="empty-slot">条件に一致するプレイ済みのゲームはありません</div>';
+                    } else {
+                        const frag = document.createDocumentFragment();
+                        filteredPlayed.forEach(e => frag.appendChild(buildCard(e)));
+                        playedList.appendChild(frag);
+                    }
+                }
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('is-active'));
+                    btn.classList.add('is-active');
+                    currentStatus = btn.dataset.status;
+                    render();
+                });
+            });
+
+            platformSelect.addEventListener('change', render);
+            searchInput.addEventListener('input', render);
+
+            const loadJson = window.naokoFetchJson
+                ? window.naokoFetchJson('/geemu/data.json')
+                : fetch('./data.json').then(response => response.json());
+
+            loadJson
+                .then(data => {
+                    totalPlayingCount = data.playing.length;
+                    totalPlayedCount = data.played.length;
+                    allPlaying = data.playing.filter(isCompleteEntry);
+                    allPlayed = data.played.filter(isCompleteEntry);
+
+                    document.getElementById('game-total-badge').textContent =
+                        `PLAYING ${totalPlayingCount} / CLEARED ${totalPlayedCount}`;
+
+                    const platforms = Array.from(
+                        new Set([...allPlaying, ...allPlayed].map(e => e.platform))
+                    ).sort((a, b) => a.localeCompare(b));
+
+                    platforms.forEach(p => {
+                        const opt = document.createElement('option');
+                        opt.value = p;
+                        opt.textContent = p;
+                        platformSelect.appendChild(opt);
+                    });
+
+                    render();
+                });
+        })();
+    </script>
 </body>
 
 </html>
